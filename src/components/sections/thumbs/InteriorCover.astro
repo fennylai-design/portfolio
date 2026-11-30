@@ -1,0 +1,355 @@
+---
+// 室內設計示意案例封面圖（11/30）＝首頁卡片縮圖：五件事散在 LINE、Excel、Sheet → 一個專案一條線，會議紀錄、款項、業主頁、工班協作都在同一個地方。
+// 版型沿用婚顧封面（以前｜整合｜現在），五張小卡對應內頁五段改善。全部假資料，卡片角落標「示意」。
+// 調整樣式用 /portfolio/lab/case-thumbs/
+import "../../../styles/hero-flow.css";
+import { svg, type IconName } from "../../hero-flow/icons";
+
+interface Props {
+	glow?: boolean;
+}
+const { glow = true } = Astro.props;
+
+// 工具小圖示：只用各工具的代表色＋簡化圖形，不放官方 logo（同婚顧封面）
+const toolIcon: Record<string, string> = {
+	Sheet: '<svg width="18" height="18" viewBox="0 0 24 24" aria-label="試算表"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#1e8e3e"/><path d="M8 9h8v8H8zM8 13h8M12 9v8" fill="none" stroke="#fff" stroke-width="1.5"/></svg>',
+	LINE: '<svg width="18" height="18" viewBox="0 0 24 24" aria-label="通訊軟體"><rect x="2" y="2" width="20" height="20" rx="5" fill="#06c755"/><path d="M12 6.5c-3.6 0-6.5 2.3-6.5 5.1 0 2.5 2.3 4.6 5.4 5l-.3 1.9 2.6-1.8c2.9-.4 5.3-2.5 5.3-5.1 0-2.8-2.9-5.1-6.5-5.1z" fill="#fff"/></svg>',
+	Excel: '<svg width="18" height="18" viewBox="0 0 24 24" aria-label="試算表"><rect x="2" y="2" width="20" height="20" rx="4" fill="#107c41"/><path d="M8 7.5l8 9M16 7.5l-8 9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+// 順序對應內頁五段：會議紀錄、款項、業主、多專案、工班
+const before: { icon: IconName; label: string; tool: string }[] = [
+	{ icon: "chat", label: "會議討論", tool: "LINE" },
+	{ icon: "wallet", label: "款項請款", tool: "Excel" },
+	{ icon: "user", label: "業主進度", tool: "LINE" },
+	{ icon: "grid", label: "案件期程", tool: "Sheet" },
+	{ icon: "tool", label: "工班交代", tool: "LINE" },
+];
+const stages: { icon: IconName; label: string; state: "done" | "now" | "todo" }[] = [
+	{ icon: "chat", label: "洽談", state: "done" },
+	{ icon: "doc", label: "設計", state: "done" },
+	{ icon: "tool", label: "施工", state: "now" },
+	{ icon: "check", label: "驗收", state: "todo" },
+	{ icon: "home", label: "結案", state: "todo" },
+];
+const chips: { icon: IconName; label: string }[] = [
+	{ icon: "chat", label: "會議紀錄" },
+	{ icon: "wallet", label: "款項" },
+	{ icon: "user", label: "業主頁" },
+	{ icon: "tool", label: "工班協作" },
+];
+---
+
+<div class="ic">
+	{glow && <span class="hf-glow hf-glow--sky ic-glow ic-glow--tl" aria-hidden="true"></span>}
+	{glow && <span class="hf-glow hf-glow--pink ic-glow ic-glow--br" aria-hidden="true"></span>}
+	<div class="ic-layout">
+		<div class="ic-before">
+			<p class="ic-label"><span class="ic-tag ic-tag--before">以前</span>討論、款項、工班交代散在各處</p>
+			<div class="ic-pile">
+				{before.map((b, i) => (
+					<article class={`hf-glass ic-mini ic-mini--${i + 1}`}>
+						<div class="flex items-center gap-2">
+							<span class="ic-ico" set:html={svg(b.icon, 14)} />
+							<span class="text-[13px] font-bold">{b.label}</span>
+							<span class="ml-auto inline-flex" set:html={toolIcon[b.tool]} />
+						</div>
+					</article>
+				))}
+			</div>
+		</div>
+
+		<div class="ic-merge" aria-hidden="true">
+			<svg class="ic-wire ic-wire--h" width="64" height="12" viewBox="0 0 64 12"><circle cx="4" cy="6" r="3" class="hf-node" /><path d="M10 6H52" class="hf-line" /><path d="M53 1.5L62 6L53 10.5z" class="hf-node" /></svg>
+			<svg class="ic-wire ic-wire--v" width="12" height="52" viewBox="0 0 12 52"><circle cx="6" cy="4" r="3" class="hf-node" /><path d="M6 10V40" class="hf-line" /><path d="M1.5 41L6 50L10.5 41z" class="hf-node" /></svg>
+		</div>
+
+		<div class="ic-after">
+			<p class="ic-label"><span class="ic-tag ic-tag--after">現在</span>一個專案，會議紀錄、款項、業主頁與工班協作都在同一個地方</p>
+			<article class="hf-card relative p-5">
+				<span class="ic-demo">示意</span>
+				<header class="flex items-center gap-3">
+					<span class="ic-badge" aria-hidden="true" set:html={svg("home", 22)} />
+					<div class="min-w-0">
+						<h3 class="truncate text-[16px] font-bold">林宅・住宅設計</h3>
+						<p class="hf-eyebrow mt-0.5">3 房 2 廳 · 5 階段</p>
+					</div>
+					<span class="hf-tag hf-tag--ai ml-auto">施工中</span>
+				</header>
+				<ol class="ic-steps mt-5">
+					{stages.map((s) => (
+						<li class={`is-${s.state}`}>
+							<span class="ic-dot" set:html={svg(s.icon, 16)} />
+							<span class="ic-step-label">{s.label}</span>
+						</li>
+					))}
+				</ol>
+				<ul class="ic-chips mt-5">
+					{chips.map((c) => (
+						<li><span set:html={svg(c.icon, 13)} />{c.label}</li>
+					))}
+				</ul>
+			</article>
+		</div>
+	</div>
+</div>
+
+<style>
+	.ic {
+		container-type: inline-size;
+		padding: 1.25rem;
+		background: #fff;
+		color: var(--color-ink);
+	}
+	.ic .hf-card {
+		border-radius: 18px;
+	}
+	.ic-layout {
+		display: grid;
+		gap: 0.75rem;
+	}
+	.ic {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+	}
+	.ic-glow {
+		z-index: -1;
+		width: 60%;
+		height: 90%;
+		opacity: 0.6;
+	}
+	.ic-glow--tl {
+		top: -30%;
+		left: -15%;
+		opacity: 0.51; /* 11/27 藍色再淡 15% */
+	}
+	.ic-glow--br {
+		right: -15%;
+		bottom: -30%;
+	}
+	/* 標籤在上、說明在下，不讓「現在」跟句子擠在同一行折行 */
+	.ic-label {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+		margin-bottom: 0.75rem;
+		font-size: 13px;
+		color: rgb(34 29 33 / 0.7);
+	}
+	.ic-tag {
+		font-family: ui-monospace, "SF Mono", Menlo, var(--font-sans), monospace; /* 中文字落到源石黑體，不跳系統字 */
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+	}
+	.ic-tag--before {
+		color: var(--color-muted);
+	}
+	.ic-tag--after {
+		color: var(--color-brand);
+	}
+
+	/* 以前：五張小卡歪歪疊著 */
+	.ic-pile {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+	.ic-mini {
+		padding: 0.625rem 0.75rem;
+		border-radius: 16px;
+	}
+	.ic-mini--1 { transform: rotate(-2deg); }
+	.ic-mini--2 { transform: rotate(1.5deg) translateY(6px); }
+	.ic-mini--3 { transform: rotate(1deg); }
+	.ic-mini--4 { transform: rotate(-1.5deg) translateY(4px); }
+	.ic-mini--5 { transform: rotate(2deg); }
+	.ic-ico {
+		display: inline-flex;
+		color: var(--color-muted);
+	}
+
+	/* 中間：整合 */
+	.ic-merge {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.375rem;
+	}
+	.ic-wire--h {
+		display: none;
+	}
+
+	/* 現在：專案卡 */
+	.ic-badge {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 12px;
+		background: var(--color-pink-50);
+		font-size: 22px;
+		line-height: 1;
+	}
+	.ic-steps {
+		display: flex;
+		align-items: flex-start;
+	}
+	.ic-steps > li {
+		position: relative;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.375rem;
+		text-align: center;
+	}
+	/* 階段之間的連線 */
+	.ic-steps > li + li::before {
+		content: "";
+		position: absolute;
+		top: 17px;
+		right: calc(50% + 22px);
+		width: calc(100% - 44px);
+		height: 2px;
+		background: rgb(34 29 33 / 0.12);
+	}
+	.ic-steps > li.is-done + li::before {
+		background: var(--color-brand);
+		opacity: 0.5;
+	}
+	.ic-dot {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 999px;
+	}
+	.is-done .ic-dot {
+		background: var(--color-pink-50);
+		color: var(--color-brand);
+	}
+	.is-now .ic-dot {
+		background: var(--color-brand);
+		color: #fff;
+		box-shadow: 0 0 0 5px rgb(217 53 141 / 0.15);
+	}
+	.is-todo .ic-dot {
+		border: 1.5px dashed rgb(34 29 33 / 0.25);
+		color: var(--color-muted);
+	}
+	.ic-step-label {
+		font-size: 12px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.is-todo .ic-step-label {
+		color: var(--color-muted);
+	}
+
+	/* 窄：第五張小卡藏起來，維持兩欄整齊 */
+	.ic-mini--5 {
+		display: none;
+	}
+
+	/* 寬：左右排 以前｜整合｜現在 */
+	@container (min-width: 720px) {
+		.ic {
+			padding: 1.75rem;
+		}
+		.ic-layout {
+			grid-template-columns: minmax(0, 0.9fr) 4.5rem minmax(0, 1.1fr);
+			align-items: center;
+			gap: 1rem;
+		}
+		.ic-pile {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.ic-mini--5 {
+			display: block;
+			grid-column: span 2;
+			width: 55%;
+			justify-self: center;
+		}
+		.ic-wire--h {
+			display: block;
+		}
+		.ic-wire--v {
+			display: none;
+		}
+	}
+	/* 11/30 室內設計封面額外：示意標、專案徽章、底部四個模組膠囊 */
+	.ic-demo {
+		position: absolute;
+		top: -0.6rem;
+		left: 1rem;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: var(--color-ink);
+		color: #fff;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+	}
+	.ic-badge {
+		color: var(--color-brand);
+	}
+	.ic-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		padding-top: 0.875rem;
+		border-top: 1px solid rgb(34 29 33 / 0.08);
+	}
+	.ic-chips > li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.2rem 0.6rem;
+		border-radius: 999px;
+		background: var(--color-pink-50);
+		color: var(--color-brand);
+		font-size: 12px;
+		font-weight: 600;
+	}
+	/* 11/30 室內設計封面額外：示意標、專案徽章、底部四個模組膠囊 */
+	.ic-demo {
+		position: absolute;
+		top: -0.6rem;
+		left: 1rem;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: var(--color-ink);
+		color: #fff;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+	}
+	.ic-badge {
+		color: var(--color-brand);
+	}
+	.ic-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		padding-top: 0.875rem;
+		border-top: 1px solid rgb(34 29 33 / 0.08);
+	}
+	.ic-chips > li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.2rem 0.6rem;
+		border-radius: 999px;
+		background: var(--color-pink-50);
+		color: var(--color-brand);
+		font-size: 12px;
+		font-weight: 600;
+	}
+</style>
+

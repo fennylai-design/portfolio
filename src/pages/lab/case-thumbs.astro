@@ -5,6 +5,12 @@
 import Layout from "../../layouts/Layout.astro";
 import WeddingThumb from "../../components/sections/thumbs/WeddingThumb.astro";
 import WeddingCover from "../../components/sections/thumbs/WeddingCover.astro";
+import InteriorMeeting from "../../components/sections/case-shots/InteriorMeeting.astro";
+import InteriorMoney from "../../components/sections/case-shots/InteriorMoney.astro";
+import InteriorPortal from "../../components/sections/case-shots/InteriorPortal.astro";
+import InteriorOverview from "../../components/sections/case-shots/InteriorOverview.astro";
+import InteriorCrew from "../../components/sections/case-shots/InteriorCrew.astro";
+import InteriorCover from "../../components/sections/thumbs/InteriorCover.astro";
 import SoloCover from "../../components/sections/thumbs/SoloCover.astro";
 import SoloProcess from "../../components/sections/case-shots/SoloProcess.astro";
 import SoloTracking from "../../components/sections/case-shots/SoloTracking.astro";
@@ -23,6 +29,11 @@ const shots: { title: string; C: any; props?: Record<string, unknown> }[] = [
 	{ title: "③ 新人協作", C: WeddingCollab },
 	{ title: "④-1 專案看板", C: WeddingThumb, props: { strip: true } },
 	{ title: "④-2 營運數據＋應收／付款項", C: WeddingOps },
+	{ title: "室內設計 ① 會議紀錄", C: InteriorMeeting },
+	{ title: "室內設計 ② 款項跟著進度走", C: InteriorMoney },
+	{ title: "室內設計 ③ 業主專屬頁", C: InteriorPortal },
+	{ title: "室內設計 ④ 多專案總覽", C: InteriorOverview },
+	{ title: "室內設計 ⑤ 工班協作頁", C: InteriorCrew },
 	{ title: "一人公司 ② 預約到報價", C: SoloProcess },
 	{ title: "一人公司 ③ 會前準備", C: SoloPrep },
 	{ title: "一人公司 ④ 報價單", C: SoloQuote },
@@ -43,6 +54,14 @@ const shots: { title: string; C: any; props?: Record<string, unknown> }[] = [
 			<div class="mt-4 w-[343px]"><WeddingCover /></div>
 		</section>
 
+
+		<section class="mt-20">
+			<h2 class="text-lg font-bold">室內設計 ① 封面（＝卡片縮圖）</h2>
+			<p class="mt-1 text-sm text-muted">電腦版（卡片實際寬度）</p>
+			<div class="mt-4 max-w-4xl"><InteriorCover /></div>
+			<p class="mt-8 text-sm text-muted">手機版（343 寬）</p>
+			<div class="mt-4 w-[343px]"><InteriorCover /></div>
+		</section>
 
 		<section class="mt-20">
 			<h2 class="text-lg font-bold">一人公司 ① 封面（＝卡片縮圖）</h2>

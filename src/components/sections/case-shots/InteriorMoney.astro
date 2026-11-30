@@ -1,0 +1,68 @@
+---
+// 室內設計示意案例跳窗圖 ②（11/30）：款項跟著進度走。
+// 沒有 AI：Notion 階段勾完成 → 自動通知行政＋產生該期請款單 → 行政核對款項狀態。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon, ARROW_H, ARROW_V, humanIcon } from "./solo-shared";
+import { svg } from "../../hero-flow/icons";
+
+const stages: { label: string; done: boolean; pay: string; state: "ok" | "now" | "wait" }[] = [
+	{ label: "設計定案", done: true, pay: "訂金 30%", state: "ok" },
+	{ label: "水電完成", done: true, pay: "第二期 30%", state: "ok" },
+	{ label: "木作完成", done: true, pay: "第三期 30%", state: "now" },
+	{ label: "驗收交屋", done: false, pay: "尾款 10%", state: "wait" },
+];
+const stateText = { ok: "已收款", now: "可請款", wait: "未到期" };
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>階段勾完成，就提醒該請款的人</p>
+
+		<div class="so-flow ix-flow-even">
+			<div class="ix-card">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />林宅・工程階段與款項</p>
+				<table class="ix-table mt-2">
+					<thead><tr><th>階段</th><th>對應款項</th><th>狀態</th></tr></thead>
+					<tbody>
+						{stages.map((s) => (
+							<tr>
+								<td><span class="flex items-center gap-1.5"><span class={`ix-check ${s.done ? "is-on" : ""}`}>{s.done ? "✓" : ""}</span>{s.label}</span></td>
+								<td>{s.pay}</td>
+								<td><span class={`ix-pill ix-pill--${s.state}`}>{stateText[s.state]}</span></td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+
+			<span class="so-arrow so-arrow--h" set:html={ARROW_H} />
+			<span class="so-arrow so-arrow--v" set:html={ARROW_V} />
+
+			<div class="grid gap-2.5" data-at="500">
+				<div class="ix-auto"><span class="inline-flex" set:html={svg("bell", 16)} />通知行政：林宅第三期款可請款</div>
+				<div class="ix-card">
+					<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />請款單（自動產生）</p>
+					<dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+						<dt class="text-ink/50">專案</dt><dd>林宅・住宅設計</dd>
+						<dt class="text-ink/50">期別</dt><dd>第三期（木作完成）</dd>
+						<dt class="text-ink/50">比例</dt><dd class="num">合約總額 30%</dd>
+						<dt class="text-ink/50">對象</dt><dd>業主</dd>
+					</dl>
+				</div>
+			</div>
+		</div>
+
+		<div class="so-human-wrap" data-at="1000">
+			<span class="so-arrow" set:html={ARROW_V} />
+			<div class="hf-card so-human">
+				<span class="so-avatar"><img src={humanIcon} alt="人" width="28" height="35" /></span>
+				<span class="so-human-text">行政核對金額與款項狀態後寄出</span>
+			</div>
+		</div>
+		<p class="so-note so-note--after">該收、該付，不用再靠人提醒</p>
+	</section>
+	<SoloAnim />
+</div>

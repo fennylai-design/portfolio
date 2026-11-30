@@ -13,13 +13,14 @@ import Tag from "../ui/Tag.astro";
 import Placeholder from "../ui/Placeholder.astro";
 import CaseFlow from "./CaseFlow.astro";
 import WeddingCover from "./thumbs/WeddingCover.astro";
+import InteriorCover from "./thumbs/InteriorCover.astro";
 import SoloProcess from "./case-shots/SoloProcess.astro";
 import CaseDetail from "./CaseDetail.astro";
 import { asset } from "../../lib/asset";
 import { logos } from "../hero-flow/icons";
 // 卡片縮圖（用程式畫）：內容檔的 thumb 欄位對到這裡；沒有就顯示佔位框
 // 11/27 一人公司卡片改放「預約到報價」整張（以 AI Agent 為主，跟婚顧封面做出區隔）；SoloCover 仍用在內頁「過去 v.s. 現在」
-const thumbs: Record<string, any> = { wedding: WeddingCover, solo: SoloProcess };
+const thumbs: Record<string, any> = { wedding: WeddingCover, interior: InteriorCover, solo: SoloProcess };
 const thumbProps: Record<string, Record<string, unknown>> = { solo: { compact: true } };
 // 11/27 Fenny：手機版不用畫的（會改成直排、變很長），改放桌機版縮圖的截圖、等比縮小。sm 以上照舊用畫的
 // 截圖在 public/cases/thumb-*.png（1280 寬、2 倍解析度截的）；改了縮圖內容要重截

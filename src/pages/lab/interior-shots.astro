@@ -1,0 +1,30 @@
+---
+// 室內設計示意案例的五張跳窗圖，單獨看（11/30）。網址：/portfolio/lab/interior-shots/
+import Layout from "../../layouts/Layout.astro";
+import InteriorMeeting from "../../components/sections/case-shots/InteriorMeeting.astro";
+import InteriorMoney from "../../components/sections/case-shots/InteriorMoney.astro";
+import InteriorPortal from "../../components/sections/case-shots/InteriorPortal.astro";
+import InteriorOverview from "../../components/sections/case-shots/InteriorOverview.astro";
+import InteriorCrew from "../../components/sections/case-shots/InteriorCrew.astro";
+
+if (import.meta.env.PROD) return Astro.redirect(import.meta.env.BASE_URL);
+const shots = [
+	{ title: "① 會議紀錄", C: InteriorMeeting },
+	{ title: "② 款項跟著進度走", C: InteriorMoney },
+	{ title: "③ 業主專屬頁", C: InteriorPortal },
+	{ title: "④ 多專案總覽", C: InteriorOverview },
+	{ title: "⑤ 工班協作頁", C: InteriorCrew },
+];
+const narrow = Astro.url.searchParams.get("w") === "sm";
+---
+
+<Layout title="室內設計案例圖">
+	<main class="mx-auto max-w-6xl px-6 py-10">
+		{shots.map(({ title, C }) => (
+			<section class="mt-12">
+				<h2 class="text-lg font-bold">{title}</h2>
+				<div class={`mt-4 ${narrow ? "w-[295px]" : "w-full max-w-[832px]"}`}><C /></div>
+			</section>
+		))}
+	</main>
+</Layout>

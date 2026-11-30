@@ -1,0 +1,87 @@
+---
+// 室內設計示意案例跳窗圖 ⑤（11/30）：和工班、外部設計師協作有紀錄。
+// 工班協作頁：現場資訊、最新圖面、變更紀錄（日期、相關工種）；師傅手機打開連結就看得到。沒有 AI。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon, ARROW_H, ARROW_V } from "./solo-shared";
+import { svg } from "../../hero-flow/icons";
+
+const site = ["施工時間 9:00–17:00", "管委會：電梯需鋪保護板", "垃圾自行清運"];
+const drawings = [
+	{ name: "平面配置圖", ver: "v3", date: "11/20" },
+	{ name: "水電配置圖", ver: "v2", date: "12/02", fresh: true },
+];
+// 11/30 Fenny：只標相關工種，不寫已讀
+const changes: { date: string; what: string; crew: string[] }[] = [
+	{ date: "12/02", what: "客廳電視牆加兩組插座", crew: ["水電", "木工"] },
+	{ date: "11/28", what: "主臥衣櫃門片改霧面", crew: ["木工", "系統櫃"] },
+];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>現場資訊和變更，一次同步給相關工班</p>
+
+		<div class="so-flow ix-flow-right">
+			<div class="ix-card">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />林宅・工班協作頁</p>
+				<div class="ix-sec">
+					<p class="ix-sec-title">現場資訊</p>
+					<ul class="ix-list">{site.map((t) => <li><span class="inline-flex text-ink/40" set:html={svg("check", 12)} />{t}</li>)}</ul>
+				</div>
+				<div class="ix-sec">
+					<p class="ix-sec-title">最新圖面</p>
+					<ul class="ix-list">
+						{drawings.map((d) => (
+							<li><span class="inline-flex text-ink/50" set:html={svg("doc", 13)} />{d.name}<span class="ix-pill ix-pill--wait">{d.ver}</span>{d.fresh && <span class="ix-pill ix-pill--ok">{d.date} 更新</span>}</li>
+						))}
+					</ul>
+				</div>
+			</div>
+
+			<span class="so-arrow so-arrow--h" set:html={ARROW_H} />
+			<span class="so-arrow so-arrow--v" set:html={ARROW_V} />
+
+			<div class="ix-card" data-at="500">
+				<p class="ix-head"><span class="inline-flex text-brand" set:html={svg("bell", 16)} />變更紀錄・同步給相關工種</p>
+				<table class="ix-table mt-2">
+					<thead><tr><th>日期</th><th>變更</th><th>相關工種</th></tr></thead>
+					<tbody>
+						{changes.map((c) => (
+							<tr>
+								<td class="num">{c.date}</td>
+								<td style="white-space: normal">{c.what}</td>
+								<td><span class="flex flex-wrap gap-1">{c.crew.map((x) => <span class="ix-pill ix-pill--ok">{x}</span>)}</span></td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<div class="so-human-wrap" data-at="1000">
+			<span class="so-arrow" set:html={ARROW_V} />
+			<div class="hf-card so-human">
+				<span class="so-avatar so-avatar--icon" set:html={svg("tool", 20)} />
+				<span class="so-human-text">師傅不用裝 Notion，手機打開連結就看得到</span>
+			</div>
+		</div>
+		<p class="so-note so-note--after">交代過的事，有據可查</p>
+	</section>
+	<SoloAnim />
+</div>
+
+<style>
+	.so-avatar--icon {
+		width: 28px;
+		height: 28px;
+		border-radius: 999px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--color-brand);
+		background: var(--color-pink-50);
+	}
+</style>

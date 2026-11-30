@@ -1,0 +1,175 @@
+---
+// 室內設計示意案例跳窗圖 ①（11/30）：讓每一次會議討論留下紀錄。
+// 示意案例不畫「以前 vs 現在」，只畫怎麼運作：會議錄音、LINE 重要訊息 → AI 整理摘要與決定事項 → Notion 決定紀錄 → 設計師核對確認。
+// LINE 不能寫成自動讀取：重要訊息由設計師快速新增。專案、內容都是假資料。
+// 共用 solo-shot.css 的版型；調整用 /portfolio/lab/case-thumbs/
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import Agents from "../../hero-flow/Agents.astro";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon, ARROW_H, ARROW_V, humanIcon } from "./solo-shared";
+
+const icon = {
+	mic: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#221d21"/><rect x="9.5" y="5.5" width="5" height="8.5" rx="2.5" fill="#fff"/><path d="M7.5 11.5a4.5 4.5 0 009 0M12 16v2.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>',
+	line: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#06c755"/><path d="M12 6.5c-3.6 0-6.5 2.3-6.5 5.1 0 2.5 2.3 4.6 5.4 5l-.3 1.9 2.6-1.8c2.9-.4 5.3-2.5 5.3-5.1 0-2.8-2.9-5.1-6.5-5.1z" fill="#fff"/></svg>',
+};
+const inputs: { ico: keyof typeof icon; title: string; text: string }[] = [
+	{ ico: "mic", title: "會議錄音", text: "AI 會議記錄" },
+	{ ico: "line", title: "LINE 重要訊息", text: "設計師快速新增" },
+];
+const summary = ["主臥衣櫃門片改霧面，業主想先看樣品", "客廳電視牆加兩組插座", "下週三前確認浴室磁磚尺寸"];
+// 11/30 Fenny：改成「討論紀錄」，不寫誰提的，改記調整的內容與原因
+const decisions: { item: string; why: string; date: string; state: "ok" | "wait" }[] = [
+	{ item: "主臥衣櫃門片改霧面", why: "亮面容易留指紋", date: "12/02", state: "wait" },
+	{ item: "客廳電視牆加兩組插座", why: "要接音響與遊戲機", date: "12/02", state: "ok" },
+	{ item: "浴室磁磚改 60×120", why: "減少填縫，好清潔", date: "11/25", state: "ok" },
+];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>每一次會議討論，整理進專案的討論紀錄</p>
+
+		<div class="so-flow">
+			<div>
+				<p class="so-sub">紀錄從這裡來</p>
+				<ul class="so-src-list">
+					{inputs.map((s) => (
+						<li class="so-src">
+							<span class="so-ico" set:html={icon[s.ico]} />
+							<span class="im-src-text"><b>{s.title}</b><span class="im-src-sub">{s.text}</span></span>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<span class="so-arrow so-arrow--h" set:html={ARROW_H} />
+			<span class="so-arrow so-arrow--v" set:html={ARROW_V} />
+
+			<div class="so-ai" data-at="500">
+				<p class="so-ai-head"><Agents size="sm" />AI 整理摘要與決定事項</p>
+				<div class="so-outs">
+					<article class="hf-card so-out">
+						<header class="so-out-head">
+							<span class="flex items-center gap-1.5"><img src={notionIcon} alt="" width="14" height="14" />會議摘要</span>
+							<span class="hf-tag hf-tag--neutral">林宅・12/02</span>
+						</header>
+						<ul class="im-sum">{summary.map((t) => <li>{t}</li>)}</ul>
+					</article>
+					<article class="hf-card so-out">
+						<header class="so-out-head">
+							<span class="flex items-center gap-1.5"><img src={notionIcon} alt="" width="14" height="14" />討論紀錄</span>
+						</header>
+						<table class="im-table">
+							<thead><tr><th>調整內容</th><th>原因</th><th>日期</th><th>狀態</th></tr></thead>
+							<tbody>
+								{decisions.map((d) => (
+									<tr>
+										<td>{d.item}</td>
+										<td class="im-why">{d.why}</td>
+										<td class="num">{d.date}</td>
+										<td><span class={`im-state im-state--${d.state}`}>{d.state === "ok" ? "已確認" : "待確認"}</span></td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</article>
+				</div>
+			</div>
+		</div>
+
+		<div class="so-human-wrap" data-at="1100">
+			<span class="so-arrow" set:html={ARROW_V} />
+			<div class="hf-card so-human">
+				<span class="so-avatar"><img src={humanIcon} alt="人" width="28" height="35" /></span>
+				<span class="so-human-text">設計師核對，確認後才算數</span>
+			</div>
+		</div>
+		<p class="so-note so-note--after">談過的、決定的，需要時查得到</p>
+	</section>
+	<SoloAnim />
+</div>
+
+<style>
+	.im-src-text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.35;
+	}
+	.im-src-sub {
+		font-size: 11px;
+		color: rgb(34 29 33 / 0.55);
+	}
+	.im-sum {
+		display: grid;
+		gap: 0.3rem;
+		margin-top: 0.625rem;
+		font-size: 12.5px;
+		line-height: 1.5;
+	}
+	.im-sum > li {
+		position: relative;
+		padding-left: 0.85rem;
+	}
+	.im-sum > li::before {
+		content: "";
+		position: absolute;
+		left: 0.15rem;
+		top: 0.6em;
+		width: 5px;
+		height: 5px;
+		border-radius: 999px;
+		background: var(--color-brand);
+		opacity: 0.6;
+	}
+	.im-table {
+		width: 100%;
+		margin-top: 0.625rem;
+		border-collapse: collapse;
+		font-size: 12px;
+		line-height: 1.4;
+	}
+	.im-table th {
+		padding: 0 0.4rem 0.35rem 0;
+		text-align: left;
+		font-size: 11px;
+		font-weight: 600;
+		color: rgb(34 29 33 / 0.5);
+		white-space: nowrap;
+	}
+	.im-table td {
+		padding: 0.4rem 0.4rem 0.4rem 0;
+		border-top: 1px solid rgb(34 29 33 / 0.08);
+		vertical-align: middle;
+	}
+	.im-table td:not(:first-child) {
+		white-space: nowrap;
+	}
+	.im-table td.im-why {
+		white-space: normal;
+		color: rgb(34 29 33 / 0.6);
+	}
+	.im-state {
+		display: inline-block;
+		padding: 0 7px;
+		border-radius: 999px;
+		font-size: 11px;
+		font-weight: 600;
+	}
+	.im-state--ok {
+		background: var(--color-pink-50);
+		color: var(--color-brand);
+	}
+	.im-state--wait {
+		background: #faf7f3;
+		box-shadow: inset 0 0 0 1px rgb(34 29 33 / 0.12);
+		color: rgb(34 29 33 / 0.6);
+	}
+	/* 窄版：「日期」欄藏起來，避免擠 */
+	@container (max-width: 420px) {
+		.im-table th:nth-child(3),
+		.im-table td:nth-child(3) {
+			display: none;
+		}
+	}
+</style>

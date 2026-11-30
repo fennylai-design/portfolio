@@ -5,6 +5,12 @@
 import type { CaseItem } from "../../content/interior";
 import WeddingThumb from "./thumbs/WeddingThumb.astro";
 import WeddingCover from "./thumbs/WeddingCover.astro";
+import InteriorCover from "./thumbs/InteriorCover.astro";
+import InteriorMeeting from "./case-shots/InteriorMeeting.astro";
+import InteriorMoney from "./case-shots/InteriorMoney.astro";
+import InteriorPortal from "./case-shots/InteriorPortal.astro";
+import InteriorOverview from "./case-shots/InteriorOverview.astro";
+import InteriorCrew from "./case-shots/InteriorCrew.astro";
 import SoloCover from "./thumbs/SoloCover.astro";
 import CaseFlow from "./CaseFlow.astro";
 import { asset } from "../../lib/asset";
@@ -23,7 +29,7 @@ interface Props {
 }
 const { c, titleId } = Astro.props;
 // 卡片上的封面圖，內頁「過去 v.s. 現在」也放一張
-const covers: Record<string, any> = { wedding: WeddingCover, solo: SoloCover };
+const covers: Record<string, any> = { wedding: WeddingCover, interior: InteriorCover, solo: SoloCover };
 const Cover = c.thumb ? covers[c.thumb] : null;
 
 // 內容檔 shots[].key 對到圖
@@ -32,6 +38,11 @@ const shotParts: Record<string, { C: any; props?: Record<string, unknown> }> = {
 	"wedding-collab": { C: WeddingCollab },
 	"wedding-board": { C: WeddingThumb },
 	"wedding-ops": { C: WeddingOps },
+	"interior-meeting": { C: InteriorMeeting },
+	"interior-money": { C: InteriorMoney },
+	"interior-portal": { C: InteriorPortal },
+	"interior-overview": { C: InteriorOverview },
+	"interior-crew": { C: InteriorCrew },
 	"self-booking": { C: SoloProcess },
 	"self-prep": { C: SoloPrep },
 	"self-quote": { C: SoloQuote },
@@ -75,15 +86,40 @@ const rich = (t: string) =>
 		</section>
 	)}
 
+	{c.pains && (
+		<section class="cd-section">
+			<h3 class="cd-h">專案管理中碰到的難題</h3>
+			<ul class="mx-auto mt-8 max-w-2xl space-y-4">
+				{c.pains.map((p, n) => (
+					<li class="cd-body flex items-start gap-3"><span class="cd-num mt-0.5 flex-none">{n + 1}</span><span>{p}</span></li>
+				))}
+			</ul>
+			{Cover && <div class="cd-frame mt-10"><Cover glow={false} /></div>}
+		</section>
+	)}
+
 	<section class="cd-section">
-		<h3 class="cd-h">我怎麼串起整個流程</h3>
+		<h3 class="cd-h">{c.shotsTitle ?? "如何串起工作流程"}</h3>
 		<div class="mt-10 space-y-20">
 			{c.shots!.map((sh, n) => {
 				const part = shotParts[sh.key];
 				return (
 					<div>
 						<span class="cd-pill"><span class="cd-num">{n + 1}</span>{sh.title}</span>
-						<p class="cd-body mt-4" set:html={rich(sh.text)} />
+						{sh.steps ? (
+							<>
+							<p class="cd-body mt-4" set:html={rich(sh.steps.scenario)} />
+							<table class="cd-steps mt-5">
+								<tbody>
+									<tr><th scope="row"><img src={asset("/cases/notion.svg")} alt="Notion" title="Notion" width="24" height="24" /></th><td class="cd-body" set:html={rich(sh.steps.notion)} /></tr>
+									{sh.steps.ai && <tr><th scope="row"><span class="cd-steps-ai"><img src={logos.claude} alt="AI" title="AI" width="24" height="24" /><img src={logos.codex} alt="" width="24" height="24" /></span></th><td class="cd-body" set:html={rich(sh.steps.ai)} /></tr>}
+								</tbody>
+							</table>
+							<p class="mt-6 text-center text-lg font-semibold sm:text-xl" set:html={rich(sh.steps.result)} />
+							</>
+						) : (
+							<p class="cd-body mt-4" set:html={rich(sh.text)} />
+						)}
 						{part && <div class="cd-frame mt-6"><part.C {...part.props} /></div>}
 						{sh.conclusion && <p class="mt-6 text-center text-lg font-semibold sm:text-xl" set:html={rich(sh.conclusion)} />}
 					</div>
@@ -120,14 +156,67 @@ const rich = (t: string) =>
 		</section>
 	)}
 
+	{c.phases && (
+		<section class="cd-section">
+			<h3 class="cd-h">分階段導入</h3>
+			<div class="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2">
+				{c.phases.map((ph) => (
+					<div class="cd-frame p-6">
+						<p class="text-lg font-bold">{ph.title}</p>
+						<p class="cd-body mt-2">{ph.text}</p>
+					</div>
+				))}
+			</div>
+		</section>
+	)}
+
+	{!c.hideOutcomes && (
 	<section class="cd-section">
-		<h3 class="cd-h">導入後的改變</h3>
-		<ul class="mx-auto mt-8 max-w-2xl space-y-4">
-			{c.outcomes.map((o) => (
-				<li class="cd-body flex gap-3"><span class="font-bold text-brand" aria-hidden="true">✓</span><span>{o}</span></li>
-			))}
-		</ul>
+		<h3 class="cd-h">{c.outcomesTitle ?? "導入後的改變"}</h3>
+		{c.humanCheck ? (
+			<>
+				<p class="cd-body mx-auto mt-4 max-w-2xl text-center text-ink/70">讓工具幫忙整理，人負責審核與確認</p>
+				<ul class="mx-auto mt-8 max-w-2xl space-y-4">
+					{c.outcomes.map((o, n) => (
+						<li class="cd-frame flex items-start gap-3 p-5 sm:p-6">
+							<span class="cd-num mt-0.5 flex-none">{n + 1}</span>
+							<div>
+								{c.shots?.[n]?.steps && <p class="text-sm font-semibold text-brand">{c.shots[n].title}</p>}
+								<p class="cd-body mt-1 font-semibold">{o}</p>
+								{c.humanCheck![n] && <p class="mt-2 text-base leading-relaxed text-ink/60">{c.humanCheck![n]}</p>}
+							</div>
+						</li>
+					))}
+				</ul>
+			</>
+		) : (
+			<ul class="mx-auto mt-8 max-w-2xl space-y-4">
+				{c.outcomes.map((o, n) => (
+					<li class="cd-body flex items-start gap-3">{c.pains ? <span class="cd-num mt-0.5 flex-none">{n + 1}</span> : <span class="font-bold text-brand" aria-hidden="true">✓</span>}<span>{o}</span></li>
+				))}
+			</ul>
+		)}
 	</section>
+	)}
+
+
+	{c.fit && (
+		<section class="cd-section">
+			<h3 class="cd-h">{c.fit.limits ? "適合誰、有哪些限制" : "適合誰"}</h3>
+			<div class:list={["mx-auto mt-8 grid gap-8", c.fit.limits ? "max-w-3xl sm:grid-cols-2" : "max-w-2xl"]}>
+				<div>
+					<p class="cd-sub">適合</p>
+					<ul class="mt-4 space-y-3">{c.fit.good.map((o) => <li class="cd-body flex gap-3"><span class="font-bold text-brand" aria-hidden="true">✓</span><span>{o}</span></li>)}</ul>
+				</div>
+				{c.fit.limits && (
+					<div>
+						<p class="cd-sub">限制與前提</p>
+						<ul class="mt-4 space-y-3">{c.fit.limits.map((o) => <li class="cd-body flex gap-3"><span class="text-ink/50" aria-hidden="true">–</span><span>{o}</span></li>)}</ul>
+					</div>
+				)}
+			</div>
+		</section>
+	)}
 
 	{c.quote && (
 		<section class="cd-section">
@@ -209,6 +298,50 @@ const rich = (t: string) =>
 		padding: 0.375rem 0.95rem;
 		font-size: 0.9375rem;
 		font-weight: 600;
+	}
+	.cd-steps {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0;
+		border: 1px solid rgb(0 0 0 / 0.1);
+		border-radius: 1rem;
+		overflow: hidden;
+		background: #fff;
+	}
+	.cd-steps th,
+	.cd-steps td {
+		padding: 0.9rem 1.1rem;
+		text-align: left;
+		vertical-align: middle;
+	}
+	.cd-steps tr + tr th,
+	.cd-steps tr + tr td {
+		border-top: 1px solid rgb(0 0 0 / 0.08);
+	}
+	.cd-steps th {
+		width: 5.5rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--color-brand, #d9358d);
+		white-space: nowrap;
+		background: rgb(0 0 0 / 0.025);
+		border-right: 1px solid rgb(0 0 0 / 0.08);
+	}
+	.cd-steps th img {
+		display: inline-block;
+		width: 24px;
+		height: 24px;
+	}
+	.cd-steps-ai {
+		display: inline-flex;
+		gap: 0.25rem;
+	}
+	.cd-steps-result td {
+		font-weight: 600;
+	}
+	@media (max-width: 639px) {
+		.cd-steps th { width: 4rem; padding: 0.8rem 0.6rem; text-align: center; }
+		.cd-steps td { padding: 0.8rem 0.9rem; }
 	}
 	.cd-num {
 		display: inline-flex;

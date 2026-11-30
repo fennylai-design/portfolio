@@ -1,0 +1,126 @@
+---
+// 室內設計示意案例跳窗圖 ④（11/30）：同時進行多個專案也不混亂。
+// 多專案總覽（階段、期程條、待處理、待收款）＋ 已過期項目（以工程項目為單位：延遲天數、本工程／追加工程）＋ 共用工班行事曆（跨案）＋ AI 每週一摘要。
+// 11/30 參考 Purr Lab 室內設計 Notion 畫面的做法（已過期項目、工程類別），版面與用色自己做。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import Agents from "../../hero-flow/Agents.astro";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon } from "./solo-shared";
+
+const projects: { name: string; stage: string; pct: number; flag?: { text: string; kind: "warn" | "now" } ; pay: string }[] = [
+	{ name: "林宅", stage: "施工", pct: 65, flag: { text: "第三期可請款", kind: "now" }, pay: "30%" },
+	{ name: "陳宅", stage: "設計", pct: 30, flag: { text: "等業主確認磁磚", kind: "warn" }, pay: "—" },
+	{ name: "王宅", stage: "驗收", pct: 90, pay: "10%" },
+	{ name: "咖啡店", stage: "施工", pct: 45, flag: { text: "木作延遲 3 天", kind: "warn" }, pay: "—" },
+];
+const crew = [
+	{ who: "水電・王師傅", plan: "12/03 林宅 → 12/05 咖啡店" },
+	{ who: "木工・李師傅", plan: "12/04 咖啡店" },
+];
+const overdue: { days: number; name: string; kind: "本工程" | "追加工程"; project: string }[] = [
+	{ days: 3, name: "木作天花封板", kind: "本工程", project: "咖啡店" },
+	{ days: 2, name: "吧台加長 60 公分", kind: "追加工程", project: "咖啡店" },
+	{ days: 1, name: "浴室磁磚下單", kind: "本工程", project: "陳宅" },
+];
+const weekly = ["咖啡店：木作天花延遲 3 天，油漆要順延", "陳宅：磁磚尺寸本週要確認，否則影響下單", "林宅：第三期款可請款"];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>所有專案在同一個總覽，這週先處理哪個一眼看出</p>
+
+		<div class="ix-card mt-1">
+			<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />專案總覽</p>
+			<table class="ix-table mt-2">
+				<thead><tr><th>專案</th><th>階段</th><th class="ix-hide-sm">進度</th><th>待處理</th><th>待收款</th></tr></thead>
+				<tbody>
+					{projects.map((p) => (
+						<tr>
+							<td class="font-semibold">{p.name}</td>
+							<td>{p.stage}</td>
+							<td class="ix-hide-sm" style="width: 28%"><div class="ix-bar"><span style={`width:${p.pct}%`}></span></div></td>
+							<td>{p.flag ? <span class={`ix-pill ix-pill--${p.flag.kind}`}>{p.flag.text}</span> : <span class="text-ink/40">—</span>}</td>
+							<td class="num">{p.pay}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+
+		<div class="ix-card ov-overdue mt-3" data-at="300">
+			<p class="ix-head"><span class="ov-dot" aria-hidden="true"></span>已過期項目</p>
+			<table class="ix-table mt-2">
+				<thead><tr><th>延遲</th><th>工程項目</th><th>類別</th><th>專案</th></tr></thead>
+				<tbody>
+					{overdue.map((o) => (
+						<tr>
+							<td class="num font-semibold text-[#c2410c]">{o.days} 天</td>
+							<td style="white-space: normal">{o.name}</td>
+							<td><span class={`ix-pill ${o.kind === "追加工程" ? "ov-extra" : "ix-pill--wait"}`}>{o.kind}</span></td>
+							<td>{o.project}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+
+		<div class="ix-grid2 mt-3">
+			<div class="ix-card" data-at="600">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />工班行事曆（跨專案）</p>
+				<ul class="ix-list mt-2">
+					{crew.map((c) => <li class="flex-wrap"><b class="font-semibold">{c.who}</b><span class="text-ink/60">{c.plan}</span></li>)}
+				</ul>
+			</div>
+			<div class="so-ai" data-at="900">
+				<p class="so-ai-head"><Agents size="sm" />每週一摘要</p>
+				<ul class="ov-weekly">{weekly.map((w) => <li>{w}</li>)}</ul>
+			</div>
+		</div>
+		<p class="so-note so-note--after">一個頁面，就知道這週先做什麼</p>
+	</section>
+	<SoloAnim />
+</div>
+
+<style>
+	.ov-overdue {
+		background: #fdf3f0;
+		box-shadow: inset 0 0 0 1px rgb(194 65 12 / 0.15);
+	}
+	.ov-overdue .ix-table td {
+		border-top-color: rgb(194 65 12 / 0.12);
+	}
+	.ov-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 999px;
+		background: #c2410c;
+	}
+	.ov-extra {
+		background: #eef2ff;
+		color: #4f46e5;
+	}
+	.ov-weekly {
+		display: grid;
+		gap: 0.3rem;
+		margin-top: 0.5rem;
+		font-size: 12px;
+		line-height: 1.5;
+		color: rgb(254 252 250 / 0.9);
+	}
+	.ov-weekly > li {
+		position: relative;
+		padding-left: 0.85rem;
+	}
+	.ov-weekly > li::before {
+		content: "";
+		position: absolute;
+		left: 0.1rem;
+		top: 0.6em;
+		width: 5px;
+		height: 5px;
+		border-radius: 999px;
+		background: var(--color-brand);
+	}
+</style>

@@ -1,0 +1,157 @@
+/* 室內設計示意案例跳窗圖共用（11/30）：款項、業主頁、多專案、工班協作四張的介面小零件。
+   版型沿用 solo-shot.css（.so-row／.so-flow／.so-human），這裡只放這幾張多出來的東西。 */
+
+.ix-card {
+	padding: 0.875rem 1rem;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px rgb(34 29 33 / 0.08);
+	font-size: 12px;
+	color: var(--color-ink);
+}
+.ix-head {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 13px;
+	font-weight: 700;
+}
+.ix-head img {
+	flex: none;
+}
+.ix-sec {
+	margin-top: 0.75rem;
+}
+.ix-sec-title {
+	margin-bottom: 0.35rem;
+	font-size: 11px;
+	font-weight: 600;
+	color: rgb(34 29 33 / 0.5);
+}
+.ix-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0 7px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.ix-pill--ok {
+	background: var(--color-pink-50);
+	color: var(--color-brand);
+}
+.ix-pill--wait {
+	background: #faf7f3;
+	box-shadow: inset 0 0 0 1px rgb(34 29 33 / 0.12);
+	color: rgb(34 29 33 / 0.6);
+}
+.ix-pill--now {
+	background: var(--color-brand);
+	color: #fff;
+}
+.ix-pill--warn {
+	background: #fff4e0;
+	color: #b06a00;
+}
+.ix-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.ix-table th {
+	padding: 0 0.4rem 0.35rem 0;
+	text-align: left;
+	font-size: 11px;
+	font-weight: 600;
+	color: rgb(34 29 33 / 0.5);
+	white-space: nowrap;
+}
+.ix-table td {
+	padding: 0.4rem 0.4rem 0.4rem 0;
+	border-top: 1px solid rgb(34 29 33 / 0.08);
+	vertical-align: middle;
+}
+.ix-table td:not(:first-child) {
+	white-space: nowrap;
+}
+.ix-list {
+	display: grid;
+	gap: 0.3rem;
+	line-height: 1.5;
+}
+.ix-list > li {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+.ix-check {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 15px;
+	height: 15px;
+	border-radius: 4px;
+	box-shadow: inset 0 0 0 1.5px rgb(34 29 33 / 0.25);
+	color: #fff;
+	font-size: 10px;
+	line-height: 1;
+}
+.ix-check.is-on {
+	background: var(--color-brand);
+	box-shadow: none;
+}
+.ix-bar {
+	position: relative;
+	height: 6px;
+	border-radius: 999px;
+	background: rgb(34 29 33 / 0.08);
+	overflow: hidden;
+}
+.ix-bar > span {
+	position: absolute;
+	inset: 0 auto 0 0;
+	border-radius: 999px;
+	background: var(--color-brand);
+	opacity: 0.75;
+}
+.ix-auto {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.6rem 0.8rem;
+	border-radius: 14px;
+	background: var(--color-pink-50);
+	color: var(--color-brand);
+	font-size: 12px;
+	font-weight: 600;
+}
+.ix-grid2 {
+	display: grid;
+	gap: 0.75rem;
+}
+@container (min-width: 640px) {
+	.ix-grid2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+}
+@container (max-width: 420px) {
+	.ix-hide-sm {
+		display: none;
+	}
+}
+/* 左右兩邊份量差不多的流程（款項、工班）：左欄放寬 */
+@container (min-width: 640px) {
+	.so-flow.ix-flow-even {
+		grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr);
+	}
+}
+@container (min-width: 640px) {
+	.so-flow.ix-flow-right {
+		grid-template-columns: minmax(0, 0.85fr) auto minmax(0, 1.25fr);
+	}
+}
