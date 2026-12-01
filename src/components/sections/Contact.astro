@@ -26,6 +26,8 @@ import { contact, bookingUrl } from "../../content/interior";
 			{contact.ctaLabel && <p class="text-sm font-semibold">{contact.ctaLabel}</p>}
 			<a
 				href={bookingUrl}
+				target="_blank"
+				rel="noopener"
 				class="mt-4 inline-flex h-14 items-center justify-center rounded-full bg-white px-12 text-lg font-bold text-brand shadow-[0_10px_30px_-10px_rgb(34_29_33/0.25)] transition-colors duration-200 hover:bg-pink-50 active:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
 			>{contact.button}</a>
 		</div>

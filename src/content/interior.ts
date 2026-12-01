@@ -2,7 +2,7 @@
 // 來源：100_Todo/doing/2026-11-16_產品_作品集規劃.md（文案在那邊定，再搬過來）
 // draft: true = 還是草稿、等 Fenny 確認（清單見 docs/roadmap.md v2）
 
-export const bookingUrl = "#contact"; // TODO: 換成真的 Cal.com 連結
+export const bookingUrl = "https://cal.com/fenny-design/fenny-ai-x-notion-consult"; // 12/01 換上真的 Cal.com 預約連結
 
 export const site = {
 	title: "Fenny｜小型團隊的 AI 客戶專案管理系統",
