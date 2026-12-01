@@ -70,7 +70,7 @@ export const about = {
 		{ num: "3+", label: "年專案管理經驗" },
 		// 模板（3,500+ 下載、4.9 分）11/26 Fenny：先拿掉，另外找地方放
 	],
-	photo: "/about.jpg" as string, // 12/01 換上 Fenny 的照片（原檔 1505 方形，縮成 1000、去掉 EXIF）；空字串＝佔位框
+	photo: "/about.jpg" as string, // 12/01 換上 Fenny 的照片（原檔 1505 方形，背景換米白 #F3EEE6〔macOS 人像辨識去背〕，縮成 1000、去掉 EXIF）；空字串＝佔位框
 	photoAlt: "Fenny",
 	photoPlaceholder: "照片",
 	logoPlaceholder: "合作客戶 Logo",
