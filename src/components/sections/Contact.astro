@@ -33,8 +33,10 @@ import { contact, bookingUrl, footer } from "../../content/interior";
 			>{contact.button}</a>
 		</div>
 
-		<!-- 12/01 Fenny：頁尾併進這一區，白字 80%、置中（Footer.astro 不再使用） -->
-		<p class="mt-20 text-center text-sm text-white/80">{footer.copyright}</p>
+		<!-- 12/01 Fenny：頁尾併進這一區，白字 80%、置中（Footer.astro 不再使用）；上方加一條白色細線分隔 -->
+		<div class="mt-20 border-t border-white/30 pt-8">
+			<p class="text-center text-sm text-white/80">{footer.copyright}</p>
+		</div>
 	</div>
 </section>
 
