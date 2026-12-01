@@ -1,6 +1,7 @@
 ---
 import Section from "../ui/Section.astro";
 import Placeholder from "../ui/Placeholder.astro";
+import { asset } from "../../lib/asset";
 import { about, benefit } from "../../content/interior";
 import "../../styles/hero-flow.css";
 ---
@@ -19,7 +20,7 @@ import "../../styles/hero-flow.css";
 	<!-- 11/26 版型：左大照片，右邊大標 → 短介紹 → 底部數字列（數字列貼齊照片底部） -->
 	<div class="grid gap-10 md:grid-cols-[5fr_7fr] md:gap-14">
 		{about.photo ? (
-			<img src={about.photo} alt={about.photoAlt} class="aspect-[4/5] w-full rounded-2xl object-cover md:aspect-auto md:h-full" />
+			<img src={asset(about.photo)} alt={about.photoAlt} width="1000" height="1000" loading="lazy" class="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_40%] md:aspect-auto md:h-full" />
 		) : (
 			<Placeholder label={about.photoPlaceholder} class="aspect-[4/5] w-full rounded-2xl" />
 		)}
