@@ -368,8 +368,8 @@ export const cases = {
 			],
 			more: [] as string[],
 			images: 0,
-			thumb: "law", // 封面還沒做（Cases.astro 未註冊前顯示佔位框）
-			// 五張圖還沒做（key 還沒註冊到 CaseDetail.astro 的 shotParts，先只顯示文字）
+			thumb: "law", // 封面：thumbs/LawCover.astro
+			// 五張圖：case-shots/Law*.astro，單看用 /portfolio/lab/law-shots/
 			shots: [
 				{ key: "law-overview", title: "所有案件走到哪，一頁看完", text: "", steps: {
 					scenario: "案件一多，管制表要每週檢討更新，還是常常要翻好幾個地方，才知道一個案子走到哪。",

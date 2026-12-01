@@ -1,0 +1,80 @@
+---
+// 律師事務所示意案例跳窗圖 ④（12/01）：工時與顧問時數，隨手記、自動算。
+// 隨手記工時 → 顧問客戶剩餘時數（快用完提醒續約）＋ 本月工時依律師統計。沒有 AI。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon } from "./solo-shared";
+import { svg } from "../../hero-flow/icons";
+
+const clients: { name: string; used: number; total: number; end: string; warn?: string }[] = [
+	{ name: "某科技公司", used: 17.5, total: 20, end: "2027/01/15", warn: "剩 2.5 小時・提醒續約" },
+	{ name: "某餐飲集團", used: 8, total: 20, end: "2027/06/30" },
+	{ name: "某貿易公司", used: 11, total: 15, end: "2026/12/31", warn: "合約快到期" },
+];
+const month = [
+	{ who: "王律師", h: 46 },
+	{ who: "李律師", h: 38 },
+	{ who: "張律師", h: 29 },
+];
+const max = 50;
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>工時隨手記，顧問時數與每月工時自動算</p>
+
+		<div class="ix-card mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+			<span class="ix-pill ix-pill--ok">新增工時</span>
+			<span>審閱合作契約</span>
+			<b class="num">1.5 小時</b>
+			<span class="text-ink/50">→ 某科技公司・張律師</span>
+		</div>
+
+		<div class="ix-grid2 mt-3">
+			<div class="ix-card" data-at="400">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />顧問合約與剩餘時數</p>
+				<ul class="lh-list mt-2">
+					{clients.map((c) => (
+						<li>
+							<div class="flex items-center gap-2"><b>{c.name}</b><span class="num text-ink/50">{c.used} / {c.total} 小時</span></div>
+							<div class="ix-bar mt-1"><span style={`width:${(c.used / c.total) * 100}%`}></span></div>
+							<div class="mt-1 flex flex-wrap items-center gap-2"><span class="num text-ink/50">到期 {c.end}</span>{c.warn && <span class="ix-pill ix-pill--warn">{c.warn}</span>}</div>
+						</li>
+					))}
+				</ul>
+			</div>
+			<div class="grid gap-2.5" data-at="800">
+				<div class="ix-auto"><span class="inline-flex" set:html={svg("bell", 16)} />某科技公司時數剩 2.5 小時，提醒聯絡續約</div>
+				<div class="ix-card">
+					<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />本月工時（依律師）</p>
+					<ul class="lh-month mt-2">
+						{month.map((m) => (
+							<li><span>{m.who}</span><span class="ix-bar"><span style={`width:${(m.h / max) * 100}%`}></span></span><b class="num">{m.h} 小時</b></li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</div>
+		<p class="so-note so-note--after">每位客戶用了多少、剩多少，隨時查得到</p>
+	</section>
+	<SoloAnim />
+</div>
+
+<style>
+	.lh-list {
+		display: grid;
+		gap: 0.75rem;
+	}
+	.lh-month {
+		display: grid;
+		gap: 0.45rem;
+	}
+	.lh-month > li {
+		display: grid;
+		grid-template-columns: 3.4rem minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.5rem;
+	}
+</style>

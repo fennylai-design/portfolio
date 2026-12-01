@@ -1,0 +1,90 @@
+---
+// 律師事務所示意案例跳窗圖 ③（12/01）：每件待辦與書狀，都有人負責。
+// 待辦清單（負責人、截止日、狀態）＋ 案件歷程時間軸。沒有 AI。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon } from "./solo-shared";
+
+const tasks: { what: string; who: string; due: string; state: "ok" | "now" | "wait" }[] = [
+	{ what: "閱卷、整理證據", who: "助理", due: "11/28", state: "ok" },
+	{ what: "準備書狀（一）", who: "王律師", due: "12/15", state: "now" },
+	{ what: "通知當事人出庭", who: "助理", due: "12/18", state: "wait" },
+	{ what: "整理開庭資料", who: "助理", due: "12/20", state: "wait" },
+];
+const stateText = { ok: "完成", now: "進行中", wait: "未開始" };
+const history = [
+	{ d: "10/30", t: "委任，開案" },
+	{ d: "11/05", t: "遞起訴狀" },
+	{ d: "11/20", t: "收到開庭通知（12/22）" },
+	{ d: "11/28", t: "閱卷完成" },
+];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>每件待辦有負責人與截止日，做過的事留在案件歷程</p>
+
+		<div class="ix-grid2 lt-grid">
+			<div class="ix-card">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />陳○○ 損害賠償・待辦與書狀</p>
+				<table class="ix-table mt-2">
+					<thead><tr><th>事項</th><th>負責人</th><th>截止</th><th>狀態</th></tr></thead>
+					<tbody>
+						{tasks.map((t) => (
+							<tr>
+								<td style="white-space: normal">{t.what}</td>
+								<td>{t.who}</td>
+								<td class="num">{t.due}</td>
+								<td><span class={`ix-pill ix-pill--${t.state}`}>{stateText[t.state]}</span></td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="ix-card" data-at="500">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />案件歷程</p>
+				<ol class="lt-line mt-2">
+					{history.map((h) => <li><span class="num text-ink/50">{h.d}</span>{h.t}</li>)}
+				</ol>
+			</div>
+		</div>
+		<p class="so-note so-note--after">誰在做什麼、做到哪，一看就知道</p>
+	</section>
+	<SoloAnim />
+</div>
+
+<style>
+	@container (min-width: 640px) {
+		.lt-grid {
+			grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		}
+	}
+	.lt-line {
+		display: grid;
+		gap: 0.55rem;
+		padding-left: 0.9rem;
+		border-left: 2px solid var(--color-pink-50);
+		line-height: 1.45;
+	}
+	.lt-line > li {
+		position: relative;
+		display: grid;
+		gap: 0.05rem;
+	}
+	.lt-line > li::before {
+		content: "";
+		position: absolute;
+		left: calc(-0.9rem - 5px);
+		top: 0.35em;
+		width: 8px;
+		height: 8px;
+		border-radius: 999px;
+		background: var(--color-brand);
+	}
+	.lt-line > li span {
+		font-size: 11px;
+	}
+</style>

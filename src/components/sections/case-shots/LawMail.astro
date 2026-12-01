@@ -1,0 +1,50 @@
+---
+// 律師事務所示意案例跳窗圖 ⑤（12/01）：收發文登記，直接連到案件。
+// 收文登記選案件 → 通知承辦律師 → 依文件類型自動建好庭期與待辦。沒有 AI。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon, ARROW_H, ARROW_V } from "./solo-shared";
+import { svg } from "../../hero-flow/icons";
+
+const created = [
+	{ k: "庭期", t: "12/22（二）10:00 準備程序" },
+	{ k: "待辦", t: "準備書狀（一）・王律師・12/15" },
+	{ k: "待辦", t: "通知當事人出庭・助理・12/18" },
+];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>收文時選案件，後續要做的事自動建好</p>
+
+		<div class="so-flow ix-flow-even">
+			<div class="ix-card">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />收發文登記</p>
+				<dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">
+					<dt class="text-ink/50">日期</dt><dd class="num">11/20</dd>
+					<dt class="text-ink/50">來文</dt><dd>地方法院</dd>
+					<dt class="text-ink/50">類型</dt><dd><span class="ix-pill ix-pill--ok">開庭通知</span></dd>
+					<dt class="text-ink/50">案件</dt><dd><span class="ix-pill ix-pill--now">陳○○ 損害賠償</span></dd>
+					<dt class="text-ink/50">承辦</dt><dd>王律師</dd>
+				</dl>
+			</div>
+
+			<span class="so-arrow so-arrow--h" set:html={ARROW_H} />
+			<span class="so-arrow so-arrow--v" set:html={ARROW_V} />
+
+			<div class="grid gap-2.5" data-at="500">
+				<div class="ix-auto"><span class="inline-flex" set:html={svg("bell", 16)} />通知王律師：收到開庭通知</div>
+				<div class="ix-card">
+					<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />案件頁自動新增</p>
+					<ul class="ix-list mt-2">
+						{created.map((c) => <li><span class={`ix-pill ${c.k === "庭期" ? "ix-pill--now" : "ix-pill--wait"}`}>{c.k}</span>{c.t}</li>)}
+					</ul>
+				</div>
+			</div>
+		</div>
+		<p class="so-note so-note--after">文件歸得到對的案件，該做的事不會漏接</p>
+	</section>
+	<SoloAnim />
+</div>

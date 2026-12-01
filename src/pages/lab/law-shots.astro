@@ -1,0 +1,30 @@
+---
+// 律師事務所示意案例的五張跳窗圖，單獨看（12/01）。網址：/portfolio/lab/law-shots/
+import Layout from "../../layouts/Layout.astro";
+import LawOverview from "../../components/sections/case-shots/LawOverview.astro";
+import LawDeadline from "../../components/sections/case-shots/LawDeadline.astro";
+import LawTasks from "../../components/sections/case-shots/LawTasks.astro";
+import LawHours from "../../components/sections/case-shots/LawHours.astro";
+import LawMail from "../../components/sections/case-shots/LawMail.astro";
+
+if (import.meta.env.PROD) return Astro.redirect(import.meta.env.BASE_URL);
+const shots = [
+	{ title: "① 案件總覽", C: LawOverview },
+	{ title: "② 庭期與期限", C: LawDeadline },
+	{ title: "③ 待辦與書狀", C: LawTasks },
+	{ title: "④ 工時與顧問時數", C: LawHours },
+	{ title: "⑤ 收發文", C: LawMail },
+];
+const narrow = Astro.url.searchParams.get("w") === "sm";
+---
+
+<Layout title="律師事務所案例圖">
+	<main class="mx-auto max-w-6xl px-6 py-10">
+		{shots.map(({ title, C }) => (
+			<section class="mt-12">
+				<h2 class="text-lg font-bold">{title}</h2>
+				<div class={`mt-4 ${narrow ? "w-[295px]" : "w-full max-w-[832px]"}`}><C /></div>
+			</section>
+		))}
+	</main>
+</Layout>

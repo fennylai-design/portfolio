@@ -11,6 +11,7 @@ import InteriorPortal from "../../components/sections/case-shots/InteriorPortal.
 import InteriorOverview from "../../components/sections/case-shots/InteriorOverview.astro";
 import InteriorCrew from "../../components/sections/case-shots/InteriorCrew.astro";
 import InteriorCover from "../../components/sections/thumbs/InteriorCover.astro";
+import LawCover from "../../components/sections/thumbs/LawCover.astro";
 import SoloCover from "../../components/sections/thumbs/SoloCover.astro";
 import SoloProcess from "../../components/sections/case-shots/SoloProcess.astro";
 import SoloTracking from "../../components/sections/case-shots/SoloTracking.astro";
@@ -61,6 +62,14 @@ const shots: { title: string; C: any; props?: Record<string, unknown> }[] = [
 			<div class="mt-4 max-w-4xl"><InteriorCover /></div>
 			<p class="mt-8 text-sm text-muted">手機版（343 寬）</p>
 			<div class="mt-4 w-[343px]"><InteriorCover /></div>
+		</section>
+
+		<section class="mt-20">
+			<h2 class="text-lg font-bold">律師事務所 ① 封面（＝卡片縮圖）</h2>
+			<p class="mt-1 text-sm text-muted">電腦版（卡片實際寬度）</p>
+			<div class="mt-4 max-w-4xl"><LawCover /></div>
+			<p class="mt-8 text-sm text-muted">手機版（343 寬）</p>
+			<div class="mt-4 w-[343px]"><LawCover /></div>
 		</section>
 
 		<section class="mt-20">

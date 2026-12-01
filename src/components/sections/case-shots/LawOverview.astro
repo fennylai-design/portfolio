@@ -1,0 +1,62 @@
+---
+// 律師事務所示意案例跳窗圖 ①（12/01）：所有案件走到哪，一頁看完。
+// 案件總覽（審級、承辦、階段、下一庭、待提書狀）＋篩選膠囊＋委任後一鍵開案。沒有 AI。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon } from "./solo-shared";
+import { svg } from "../../hero-flow/icons";
+
+const filters = [
+	{ t: "全部案件", on: true },
+	{ t: "王律師" },
+	{ t: "李律師" },
+	{ t: "訴訟" },
+	{ t: "顧問" },
+];
+const rows: { name: string; level: string; who: string; stage: string; next: string; brief?: string }[] = [
+	{ name: "陳○○ 損害賠償", level: "一審", who: "王律師", stage: "準備程序", next: "12/22", brief: "準備書狀（一）" },
+	{ name: "某建設 工程款", level: "二審", who: "李律師", stage: "言詞辯論", next: "12/10" },
+	{ name: "林○○ 離婚", level: "調解", who: "王律師", stage: "調解中", next: "12/18", brief: "陳報狀" },
+	{ name: "某科技 契約審閱", level: "顧問", who: "張律師", stage: "進行中", next: "—" },
+];
+const setup = ["案件頁", "雲端資料夾（統一命名）", "預設待辦：委任契約歸檔、閱卷"];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>所有案件在同一個總覽，走到哪一眼看到</p>
+
+		<div class="ix-card mt-1">
+			<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />案件總覽</p>
+			<div class="mt-2 flex flex-wrap gap-1.5">
+				{filters.map((f) => <span class={`ix-pill ${f.on ? "ix-pill--now" : "ix-pill--wait"}`}>{f.t}</span>)}
+			</div>
+			<table class="ix-table mt-3">
+				<thead><tr><th>案件</th><th>審級</th><th class="ix-hide-sm">承辦</th><th class="ix-hide-sm">階段</th><th>下一庭</th><th>待提書狀</th></tr></thead>
+				<tbody>
+					{rows.map((r) => (
+						<tr>
+							<td class="font-semibold" style="white-space: normal">{r.name}</td>
+							<td>{r.level}</td>
+							<td class="ix-hide-sm">{r.who}</td>
+							<td class="ix-hide-sm">{r.stage}</td>
+							<td class="num">{r.next}</td>
+							<td>{r.brief ? <span class="ix-pill ix-pill--warn">{r.brief}</span> : <span class="text-ink/40">—</span>}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+
+		<div class="ix-card mt-3" data-at="500">
+			<p class="ix-head"><span class="inline-flex text-brand" set:html={svg("plus", 16)} />委任後一鍵開案，一次建好</p>
+			<ul class="ix-list mt-2">
+				{setup.map((s) => <li><span class="ix-check is-on">✓</span>{s}</li>)}
+			</ul>
+		</div>
+		<p class="so-note so-note--after">打開總覽，就知道每個案子走到哪</p>
+	</section>
+	<SoloAnim />
+</div>

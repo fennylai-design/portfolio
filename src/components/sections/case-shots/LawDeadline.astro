@@ -1,0 +1,139 @@
+---
+// 律師事務所示意案例跳窗圖 ②（12/01）：庭期與期限，系統幫你盯。
+// 全所月曆（依律師分色，左）→ 到期前自動提醒（右）承辦律師與助理＋同步 Google 日曆。沒有 AI。假資料。
+import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
+import "../../../styles/interior-shot.css";
+import SoloAnim from "./SoloAnim.astro";
+import { notionIcon, toolSvg, ARROW_H, ARROW_V } from "./solo-shared";
+import { svg } from "../../hero-flow/icons";
+
+type Who = "wang" | "li" | "zhang";
+const people: { k: Who; name: string }[] = [
+	{ k: "wang", name: "王律師" },
+	{ k: "li", name: "李律師" },
+	{ k: "zhang", name: "張律師" },
+];
+const week = ["一", "二", "三", "四", "五"];
+// 12 月第 2、3 週（12/7–12/18）
+const cells: { d: number; ev?: { who: Who; t: string; deadline?: boolean }[] }[] = [
+	{ d: 7 },
+	{ d: 8, ev: [{ who: "wang", t: "上訴期間末日", deadline: true }] },
+	{ d: 9, ev: [{ who: "zhang", t: "顧問會議" }] },
+	{ d: 10, ev: [{ who: "li", t: "工程款 二審" }, { who: "wang", t: "閱卷" }] },
+	{ d: 11 },
+	{ d: 14, ev: [{ who: "li", t: "宣判" }] },
+	{ d: 15, ev: [{ who: "wang", t: "書狀期限", deadline: true }] },
+	{ d: 16 },
+	{ d: 17, ev: [{ who: "zhang", t: "調解" }] },
+	{ d: 18, ev: [{ who: "wang", t: "離婚 調解" }] },
+];
+---
+
+<div class="so" data-so>
+	<section class="so-row so-row--after" data-at="0">
+		<p class="so-title"><span class="so-tag so-tag--after">示意</span>全所庭期排在同一個月曆，到期前自動提醒</p>
+
+		<div class="so-flow ld-flow">
+			<div class="ix-card">
+				<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />全所庭期・12 月</p>
+				<div class="mt-2 flex flex-wrap gap-2">
+					{people.map((p) => <span class="ld-legend"><span class={`ld-dot ld-${p.k}`}></span>{p.name}</span>)}
+				</div>
+				<div class="ld-cal mt-2">
+					{week.map((w) => <span class="ld-wd">{w}</span>)}
+					{cells.map((c) => (
+						<div class="ld-cell">
+							<span class="ld-d num">{c.d}</span>
+							{c.ev?.map((e) => <span class={`ld-ev ld-${e.who} ${e.deadline ? "is-deadline" : ""}`}>{e.t}</span>)}
+						</div>
+					))}
+				</div>
+			</div>
+			<span class="so-arrow so-arrow--h" set:html={ARROW_H} />
+			<span class="so-arrow so-arrow--v" set:html={ARROW_V} />
+
+			<div class="grid gap-2.5" data-at="500">
+				<div class="ix-auto"><span class="inline-flex" set:html={svg("bell", 16)} />3 天後到期，通知承辦律師與助理</div>
+				<div class="ix-card">
+					<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />期限提醒</p>
+					<dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+						<dt class="text-ink/50">案件</dt><dd>陳○○ 損害賠償</dd>
+						<dt class="text-ink/50">期限</dt><dd>上訴期間末日</dd>
+						<dt class="text-ink/50">日期</dt><dd class="num">12/08（二）</dd>
+						<dt class="text-ink/50">通知</dt><dd>王律師、助理</dd>
+					</dl>
+				</div>
+				<div class="ix-card flex items-center gap-2"><span class="inline-flex" set:html={toolSvg.cal} />已同步到 Google 日曆</div>
+			</div>
+
+		</div>
+		<p class="so-note so-note--after">期限有系統盯著，不再只靠一個人的記憶</p>
+	</section>
+	<SoloAnim />
+</div>
+
+<style>
+	@container (min-width: 640px) {
+		.so-flow.ld-flow {
+			grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 0.9fr);
+		}
+	}
+	.ld-legend {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: 11px;
+		color: rgb(34 29 33 / 0.6);
+	}
+	.ld-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 999px;
+	}
+	.ld-cal {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 3px;
+	}
+	.ld-wd {
+		padding-bottom: 0.15rem;
+		font-size: 11px;
+		font-weight: 600;
+		text-align: center;
+		color: rgb(34 29 33 / 0.5);
+	}
+	.ld-cell {
+		display: grid;
+		align-content: start;
+		gap: 2px;
+		min-height: 3.6rem;
+		padding: 0.25rem;
+		border-radius: 8px;
+		background: #faf7f3;
+	}
+	.ld-d {
+		font-size: 11px;
+		color: rgb(34 29 33 / 0.5);
+	}
+	.ld-ev {
+		overflow: hidden;
+		padding: 1px 4px;
+		border-radius: 5px;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1.4;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	.ld-wang { background: var(--color-pink-50); color: var(--color-brand); }
+	.ld-li { background: #e8f3fb; color: #1d6fa5; }
+	.ld-zhang { background: #fff4e0; color: #b06a00; }
+	.ld-dot.ld-wang { background: var(--color-brand); }
+	.ld-dot.ld-li { background: #1d6fa5; }
+	.ld-dot.ld-zhang { background: #d18a14; }
+	.ld-ev.is-deadline {
+		background: var(--color-brand);
+		color: #fff;
+	}
+</style>

@@ -11,6 +11,12 @@ import InteriorMoney from "./case-shots/InteriorMoney.astro";
 import InteriorPortal from "./case-shots/InteriorPortal.astro";
 import InteriorOverview from "./case-shots/InteriorOverview.astro";
 import InteriorCrew from "./case-shots/InteriorCrew.astro";
+import LawCover from "./thumbs/LawCover.astro";
+import LawOverview from "./case-shots/LawOverview.astro";
+import LawDeadline from "./case-shots/LawDeadline.astro";
+import LawTasks from "./case-shots/LawTasks.astro";
+import LawHours from "./case-shots/LawHours.astro";
+import LawMail from "./case-shots/LawMail.astro";
 import SoloCover from "./thumbs/SoloCover.astro";
 import CaseFlow from "./CaseFlow.astro";
 import { asset } from "../../lib/asset";
@@ -29,7 +35,7 @@ interface Props {
 }
 const { c, titleId } = Astro.props;
 // 卡片上的封面圖，內頁「過去 v.s. 現在」也放一張
-const covers: Record<string, any> = { wedding: WeddingCover, interior: InteriorCover, solo: SoloCover };
+const covers: Record<string, any> = { wedding: WeddingCover, interior: InteriorCover, law: LawCover, solo: SoloCover };
 const Cover = c.thumb ? covers[c.thumb] : null;
 
 // 內容檔 shots[].key 對到圖
@@ -43,6 +49,11 @@ const shotParts: Record<string, { C: any; props?: Record<string, unknown> }> = {
 	"interior-portal": { C: InteriorPortal },
 	"interior-overview": { C: InteriorOverview },
 	"interior-crew": { C: InteriorCrew },
+	"law-overview": { C: LawOverview },
+	"law-deadline": { C: LawDeadline },
+	"law-tasks": { C: LawTasks },
+	"law-hours": { C: LawHours },
+	"law-mail": { C: LawMail },
 	"self-booking": { C: SoloProcess },
 	"self-prep": { C: SoloPrep },
 	"self-quote": { C: SoloQuote },
