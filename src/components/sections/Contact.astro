@@ -2,8 +2,9 @@
 // 下一步：11/27 改版——整區滿版品牌亮粉 #D9358D＋白色網格，不放光暈，文字全白
 // 三步驟由上往下排、合併在一張白色半透明玻璃卡片裡，中間細白線分隔（亮粉底上 hf-glass 太白，改用 white/15＋白框）
 // 整區約一屏高（桌機 ~780px），上 pt-24（讓開導覽列）下 pb-20
+// 12/01 頁尾版權併進這一區最下面（白字 80%、置中）
 // 預約按鈕：圓角白色按鈕、粉字（粉底上用白鈕跳出來，不沿用全站直角粉鈕）
-import { contact, bookingUrl } from "../../content/interior";
+import { contact, bookingUrl, footer } from "../../content/interior";
 ---
 
 <section id="contact" class="relative snap-start overflow-hidden bg-brand pb-20 pt-24 text-white">
@@ -31,6 +32,9 @@ import { contact, bookingUrl } from "../../content/interior";
 				class="mt-4 inline-flex h-14 items-center justify-center rounded-full bg-white px-12 text-lg font-bold text-brand shadow-[0_10px_30px_-10px_rgb(34_29_33/0.25)] transition-colors duration-200 hover:bg-pink-50 active:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
 			>{contact.button}</a>
 		</div>
+
+		<!-- 12/01 Fenny：頁尾併進這一區，白字 80%、置中（Footer.astro 不再使用） -->
+		<p class="mt-20 text-center text-sm text-white/80">{footer.copyright}</p>
 	</div>
 </section>
 
