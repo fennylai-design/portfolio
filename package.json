@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "check:brand": "node scripts/check-brand-sync.mjs",
+    "build": "node scripts/check-brand-sync.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

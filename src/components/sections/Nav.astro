@@ -9,21 +9,21 @@ import { nav, site } from "../../content/interior";
 ---
 
 <header id="site-nav" class="pointer-events-none fixed inset-x-0 top-4 z-40 px-4">
-	<div class="pointer-events-auto relative mx-auto max-w-[1120px] rounded-[32px]">
+	<div class="pointer-events-auto relative mx-auto max-w-[1120px] rounded-nav">
 		<!-- 底色層：opacity 只套在底色，不讓文字也變淡 -->
 		<div
 			aria-hidden="true"
-			class="nav-glass absolute inset-0 rounded-[32px] shadow-[0_0_12px_rgba(56,48,54,0.12)] backdrop-blur-xl"
+			class="nav-glass absolute inset-0 rounded-nav shadow-[0_0_12px_rgba(56,48,54,0.12)] backdrop-blur-xl"
 		></div>
 		<div class="relative flex h-16 items-center justify-between gap-6 px-6">
 			<a href="#top" aria-label={site.name} class="flex items-center">
 				{site.logo ? (
 					<img src={asset(site.logo)} alt={site.name} width="42" height="40" class="h-10 w-auto" />
 				) : (
-					<span class="flex h-8 w-20 items-center justify-center rounded-full border border-dashed border-ink/20 text-xs text-muted">Logo</span>
+					<span class="flex h-8 w-20 items-center justify-center rounded-pill border border-dashed border-ink/20 text-xs text-muted">Logo</span>
 				)}
 			</a>
-			<nav aria-label="頁面導覽" class="hidden gap-7 text-sm md:flex">
+			<nav aria-label="頁面導覽" class="hidden gap-6 text-sm md:flex">
 				{nav.map((n) => (
 					<a href={n.href} class="text-ink/80 transition-colors hover:text-brand">{n.label}</a>
 				))}
@@ -44,7 +44,7 @@ import { nav, site } from "../../content/interior";
 			</button>
 		</div>
 		<!-- 手機版展開的選單：長條往下長，連結直排 -->
-		<nav id="nav-mobile" aria-label="頁面導覽（手機）" class="relative hidden px-6 pb-5 md:hidden">
+		<nav id="nav-mobile" aria-label="頁面導覽（手機）" class="relative hidden px-6 pb-6 md:hidden">
 			<ul class="space-y-1 border-t border-ink/10 pt-3">
 				{nav.map((n) => (
 					<li><a href={n.href} class="block py-2 text-lg text-ink/80 hover:text-brand">{n.label}</a></li>

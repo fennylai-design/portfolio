@@ -1,6 +1,7 @@
 ---
 import Section from "../ui/Section.astro";
 import Placeholder from "../ui/Placeholder.astro";
+import GlassCard from "../ui/GlassCard.astro";
 import { asset } from "../../lib/asset";
 import { about, benefit } from "../../content/interior";
 import "../../styles/hero-flow.css";
@@ -8,21 +9,21 @@ import "../../styles/hero-flow.css";
 
 <Section id="about" tone="surface">
 	<!-- 11/26 區塊最上方的大字＋一行小字 -->
-	<div class="mb-14 md:mb-20">
+	<div class="mb-12 md:mb-20">
 		<p class="text-4xl font-bold leading-tight tracking-tight sm:text-6xl sm:leading-tight">
 			{about.bigLines.map((line) => (
 				<span class="block">{line.map((c) => (c.hl ? <span class="text-brand">{c.text}</span> : c.text))}</span>
 			))}
 		</p>
-		<p class="mt-5 max-w-3xl text-lg text-ink/70">{about.bigSub}</p>
+		<p class="mt-4 max-w-3xl text-lg text-ink/70">{about.bigSub}</p>
 	</div>
 
 	<!-- 11/26 版型：左大照片，右邊大標 → 短介紹 → 底部數字列（數字列貼齊照片底部） -->
-	<div class="grid gap-10 md:grid-cols-[5fr_7fr] md:gap-14">
+	<div class="grid gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
 		{about.photo ? (
-			<img src={asset(about.photo)} alt={about.photoAlt} width="1000" height="1000" loading="lazy" class="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_40%] md:aspect-auto md:h-full" />
+			<img src={asset(about.photo)} alt={about.photoAlt} width="1000" height="1000" loading="lazy" class="aspect-[4/5] w-full rounded-glass object-cover object-[50%_40%] md:aspect-auto md:h-full" />
 		) : (
-			<Placeholder label={about.photoPlaceholder} class="aspect-[4/5] w-full rounded-2xl" />
+			<Placeholder label={about.photoPlaceholder} class="aspect-[4/5] w-full rounded-glass" />
 		)}
 		<div class="flex flex-col">
 			<h2 class="text-4xl font-bold leading-tight sm:text-5xl sm:leading-tight">
@@ -46,8 +47,8 @@ import "../../styles/hero-flow.css";
 	</div>
 
 	<!-- 11/25：原本獨立的「合作的好處」區塊，併進來做成一張玻璃卡；11/27 Fenny：後面的粉、藍光暈拿掉 -->
-	<div id="benefit" class="relative mt-16">
-		<div class="hf-glass px-6 py-10 text-center sm:px-16 sm:py-12">
+	<div id="benefit" class="relative mt-20">
+		<GlassCard tone="light" padding="none" class="px-card-sm py-12 text-center sm:px-12">
 			<!-- 11/27 Fenny：字級跟下方結論「你需要一套…」一樣（xl／2xl） -->
 			<h2 class="text-xl font-bold leading-relaxed sm:text-2xl sm:leading-relaxed">
 				{benefit.titleLines.map((line) => <span class="block lg:inline">{line}</span>)}
@@ -55,7 +56,7 @@ import "../../styles/hero-flow.css";
 			<!-- 痛點：置中白色小卡（沿用首屏流程圖的 hf-card） -->
 			<ul class="mx-auto mt-6 flex flex-wrap justify-center gap-3 lg:flex-nowrap">
 				{benefit.pains.map((t) => (
-					<li class="hf-card px-5 py-3 text-base text-ink/80 lg:whitespace-nowrap" style="border-radius: 999px">{t}</li>
+					<li class="hf-card px-6 py-3 text-base text-ink/80 lg:whitespace-nowrap" style="border-radius: var(--radius-pill)">{t}</li>
 				))}
 			</ul>
 			<p class="mx-auto mt-6 max-w-3xl text-xl font-bold leading-relaxed text-ink sm:text-2xl sm:leading-relaxed">
@@ -63,7 +64,7 @@ import "../../styles/hero-flow.css";
 					<span class="sm:block">{line.map((c) => (c.hl ? <span class="text-brand">{c.text}</span> : c.text))}</span>
 				))}
 			</p>
-		</div>
+		</GlassCard>
 	</div>
 
 </Section>

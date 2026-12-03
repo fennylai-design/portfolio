@@ -6,17 +6,18 @@
 // 一則裡面引文先、身份後（間隔 0.14 秒），0.9 秒 power2.out，只播一次；做法同成功案例（CSS transition＋IntersectionObserver，不裝 GSAP）
 // 還沒有評價時顯示待補框
 import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
 import Placeholder from "../ui/Placeholder.astro";
 import { testimonials } from "../../content/interior";
 ---
 
 <Section id="testimonials">
-	<h2 data-tm-reveal class="text-3xl font-bold leading-tight"><span class="tm-part block" style="--j:0">{testimonials.title}</span></h2>
-	<div class="mt-10 divide-y divide-line">
+	<div data-tm-reveal><div class="tm-part" style="--j:0"><SectionHeader title={testimonials.title} /></div></div>
+	<div class="mt-header divide-y divide-line">
 		{testimonials.items.length > 0
 			? testimonials.items.map((t) => (
-					<figure data-tm-reveal class="py-10 first:pt-0 last:pb-0">
-						<blockquote style="--j:0" class="tm-part relative space-y-4 pl-6 text-lg leading-relaxed text-ink/80 sm:pl-7 sm:text-xl sm:leading-relaxed">
+					<figure data-tm-reveal class="py-12 first:pt-0 last:pb-0">
+						<blockquote style="--j:0" class="tm-part relative space-y-4 pl-6 text-lg leading-relaxed text-ink/80 sm:pl-8 sm:text-xl sm:leading-relaxed">
 							<span aria-hidden="true" class="absolute left-0 top-0 text-[1.3em] font-medium leading-[1.1] text-brand">/</span>
 							{t.quote.map((q, i) => (
 								<p>
@@ -25,7 +26,7 @@ import { testimonials } from "../../content/interior";
 								</p>
 							))}
 						</blockquote>
-						<figcaption style="--j:1" class="tm-part mt-5 pl-6 text-sm font-medium tracking-wider text-muted sm:pl-7">{t.who}</figcaption>
+						<figcaption style="--j:1" class="tm-part mt-4 pl-6 text-sm font-medium tracking-wider text-muted sm:pl-8">{t.who}</figcaption>
 					</figure>
 				))
 			: Array.from({ length: testimonials.placeholders }).map((_, n) => (

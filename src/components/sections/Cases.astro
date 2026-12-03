@@ -9,6 +9,7 @@
 // 縮圖在原本的框裡慢慢放大到 1.14 倍（框不變、圖被裁切）；離開平滑回原位。0.5 秒緩出（power3.out）。光暈邊框試過後拿掉。
 // 卡片比畫面高時，黏住位置改成「卡片底部貼畫面底部」，讓整張內容都讀得到才被蓋。
 import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
 import Tag from "../ui/Tag.astro";
 import Placeholder from "../ui/Placeholder.astro";
 import CaseFlow from "./CaseFlow.astro";
@@ -30,16 +31,16 @@ import { cases } from "../../content/interior";
 ---
 
 <Section id="cases" tone="surface">
-	<h2 class="text-center text-4xl font-bold leading-tight tracking-tight sm:text-6xl sm:leading-tight">{cases.title}</h2>
-	<div class="mt-12 grid gap-8" data-case-stack>
+	<SectionHeader title={cases.title} size="display" align="center" />
+	<div class="mt-header grid gap-8" data-case-stack>
 		{cases.items.map((c, i) => (
 			<div data-stack-item class="stack-item">
 			<article
 				data-case-card
-				class="lift-card group relative flex cursor-pointer flex-col rounded-[2rem] bg-white p-8 sm:p-10"
+				class="lift-card group relative flex cursor-pointer flex-col rounded-glass bg-white p-card-sm sm:p-card"
 			>
 				<div class="cs-part relative mb-8" style="--j:0">
-					<div class="lift-thumb overflow-hidden rounded-2xl">{c.thumb && thumbs[c.thumb] ? (() => { const Thumb = thumbs[c.thumb!]; return <div class="lift-img">{thumbShots[c.thumb!] && <img src={asset(thumbShots[c.thumb!])} alt="" class="block w-full sm:hidden" loading="lazy" />}<div class={thumbShots[c.thumb!] ? "hidden sm:block" : ""}><Thumb {...(thumbProps[c.thumb!] ?? {})} /></div></div>; })() : <Placeholder label="案例畫面" class="lift-img h-48 sm:h-64" />}</div></div>
+					<div class="lift-thumb overflow-hidden rounded-glass">{c.thumb && thumbs[c.thumb] ? (() => { const Thumb = thumbs[c.thumb!]; return <div class="lift-img">{thumbShots[c.thumb!] && <img src={asset(thumbShots[c.thumb!])} alt="" class="block w-full sm:hidden" loading="lazy" />}<div class={thumbShots[c.thumb!] ? "hidden sm:block" : ""}><Thumb {...(thumbProps[c.thumb!] ?? {})} /></div></div>; })() : <Placeholder label="案例畫面" class="lift-img h-48 sm:h-64" />}</div></div>
 				{/* 11/27 Fenny：卡片正面精簡成「大標＋一句話＋導入膠囊＋看完整案例」；產業標籤、原本、AI 可延伸、標籤都拿掉（資料留在內容檔） */}
 				{/* 11/27 順序：Notion 膠囊 → 模組膠囊 → 大標 → 副標 → 成果（向下排） */}
 				{c.cardTag && (
@@ -55,9 +56,9 @@ import { cases } from "../../content/interior";
 				<h3 class="cs-part text-3xl font-bold leading-tight sm:text-4xl" style="--j:2">{c.name}</h3>
 				<p class="cs-part mt-4 max-w-3xl text-lg leading-relaxed text-ink/70 sm:text-xl" style="--j:3">{c.subtitle ?? c.headline}</p>
 				{c.cardOutcomes && (
-					<ul class="cs-part mt-6 space-y-2.5" style="--j:4">
+					<ul class="cs-part mt-6 space-y-3" style="--j:4">
 						{c.cardOutcomes.map((o) => (
-							<li class="flex gap-2.5 text-lg font-semibold leading-snug text-ink"><span class="text-brand" aria-hidden="true">✓</span>{o}</li>
+							<li class="flex gap-3 text-lg font-semibold leading-snug text-ink"><span class="text-brand" aria-hidden="true">✓</span>{o}</li>
 						))}
 					</ul>
 				)}
@@ -67,7 +68,7 @@ import { cases } from "../../content/interior";
 					data-case-open={`case-${i}`}
 					aria-haspopup="dialog"
 					style="--j:5"
-					class="cs-part mt-8 self-start text-sm font-bold text-brand underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand focus-visible:after:ring-offset-2"
+					class="cs-part mt-8 self-start text-sm font-bold text-brand underline-offset-4 group-hover:underline after:absolute after:inset-0 after:rounded-glass after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-brand focus-visible:after:ring-offset-2"
 				>
 					看完整案例 →
 				</button>
@@ -115,7 +116,7 @@ import { cases } from "../../content/interior";
 							<ol class="mt-3 space-y-4">
 								{c.joints.map((jt, n) => (
 									<li class="flex gap-3">
-										<span class="mt-1 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand text-[0.7rem] font-bold text-white">{n + 1}</span>
+										<span class="mt-1 inline-flex h-5 w-5 flex-none items-center justify-center rounded-pill bg-brand text-[0.7rem] font-bold text-white">{n + 1}</span>
 										<div>
 											<p class="text-lg font-bold text-ink">{jt.title}</p>
 											<p class="mt-1 text-lg text-ink/80">{jt.text}</p>
@@ -141,7 +142,7 @@ import { cases } from "../../content/interior";
 							<p class="text-sm font-semibold text-muted">用到的模組</p>
 							<ul class="mt-3 flex flex-wrap gap-2">
 								{c.modules.map((m) => (
-									<li class="rounded-pill bg-white px-3.5 py-1 text-sm font-semibold text-ink/80">{m}</li>
+									<li class="rounded-pill bg-white px-4 py-1 text-sm font-semibold text-ink/80">{m}</li>
 								))}
 							</ul>
 						</div>
@@ -157,7 +158,7 @@ import { cases } from "../../content/interior";
 					</div>
 
 					{c.quote && (
-						<blockquote class="rounded-2xl bg-white p-6 text-lg leading-relaxed text-ink/80">
+						<blockquote class="rounded-glass bg-white p-6 text-lg leading-relaxed text-ink/80">
 							「{c.quote}」
 							<footer class="mt-3 text-sm font-semibold text-muted">— {c.industry}團隊</footer>
 						</blockquote>
@@ -166,7 +167,7 @@ import { cases } from "../../content/interior";
 
 				<div class={`mt-8 space-y-4 ${c.shots ? "hidden" : ""}`}>
 					{Array.from({ length: c.images }).map((_, n) => (
-						<Placeholder label={`案例畫面 ${n + 1}`} class="h-56 rounded-2xl sm:h-72" />
+						<Placeholder label={`案例畫面 ${n + 1}`} class="h-56 rounded-glass sm:h-72" />
 					))}
 				</div>
 
@@ -189,8 +190,8 @@ import { cases } from "../../content/interior";
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.45rem 1rem;
-		border-radius: 999px;
+		padding: 0.5rem 1rem;
+		border-radius: var(--radius-pill);
 		background: #fff;
 		box-shadow:
 			0 0 0 1px rgb(34 29 33 / 0.08),
@@ -208,7 +209,7 @@ import { cases } from "../../content/interior";
 		}
 	}
 	.card-pill--sm {
-		padding: 0.3rem 0.85rem;
+		padding: 0.25rem 0.75rem;
 		font-size: 0.8125rem;
 		font-weight: 600;
 		color: rgb(34 29 33 / 0.8);
@@ -226,7 +227,7 @@ import { cases } from "../../content/interior";
 		justify-content: center;
 		width: 44px;
 		height: 44px;
-		border-radius: 999px;
+		border-radius: var(--radius-pill);
 		background: #fff;
 		box-shadow:
 			0 0 0 1px rgb(34 29 33 / 0.06),

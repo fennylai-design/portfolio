@@ -67,7 +67,7 @@ if (import.meta.env.PROD) return Astro.redirect(import.meta.env.BASE_URL);
 
 	function render() {
 		stage.querySelectorAll(".hf-glow, .glow-handle").forEach((el) => el.remove());
-		const first = stage.querySelector(".hf-grid");
+		const first = stage.querySelector(".grid-backdrop");
 		els = [];
 		glows.forEach((g, i) => {
 			const el = document.createElement("div");
