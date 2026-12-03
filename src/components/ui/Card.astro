@@ -1,5 +1,6 @@
 ---
-// 扁平卡片：無陰影、無圓角。空間感靠色塊（fill）或細線框（outline）。
+// 平面資訊卡：直角、無陰影。空間感靠色塊（fill）或細線框（outline）。
+// 用在資訊密的內容頁（模板頁規格表、銷售頁 FAQ、案例詳情的段落）；要吸睛的主打卡片用 GlassCard
 interface Props {
 	variant?: "fill" | "outline";
 	class?: string;
@@ -12,6 +13,6 @@ const variants = {
 };
 ---
 
-<div class={`rounded-card p-8 ${variants[variant]} ${extra}`}>
+<div class={`rounded-card p-card-sm sm:p-card ${variants[variant]} ${extra}`}>
 	<slot />
 </div>

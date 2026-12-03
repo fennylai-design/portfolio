@@ -1,25 +1,31 @@
 ---
-// 區段外框：統一上下留白、內容寬度、底色交替（base ↔ surface）
+// 區段外框：統一上下留白、內容寬度、左右邊距、底色交替（base ↔ surface，深色 night ↔ night-2，品牌粉 brand）
+// 間距用用途名稱（global.css @theme）：上 section（7rem）、下 手機 section-sm（5rem）／桌機 section、左右 gutter（1.5rem）
 interface Props {
 	id?: string;
-	tone?: "base" | "surface" | "night" | "night-2";
+	tone?: "base" | "surface" | "night" | "night-2" | "brand";
+	/** 內容寬度：default 1024px（max-w-5xl）、wide 1152px（max-w-6xl，首屏、案例列表） */
+	width?: "default" | "wide";
 	class?: string;
 }
-const { id, tone = "base", class: extra = "" } = Astro.props;
+const { id, tone = "base", width = "default", class: extra = "" } = Astro.props;
 // night／night-2：深色區段，加 on-dark 讓裡面的文字、線條、卡片自動換成深色版
+// brand：滿版品牌粉（下一步區），文字白色
 const tones = {
 	base: "bg-base",
 	surface: "bg-surface",
 	night: "on-dark bg-night",
 	"night-2": "on-dark bg-night-2",
+	brand: "bg-brand text-white",
 };
+const widths = { default: "max-w-5xl", wide: "max-w-6xl" };
 ---
 
 <section
 	id={id}
-	class={`snap-start pb-20 pt-28 sm:py-28 ${tones[tone]} ${extra}`}
+	class={`snap-start pb-section-sm pt-section sm:pb-section ${tones[tone]} ${extra}`}
 >
-	<div class="mx-auto max-w-5xl px-6">
+	<div class={`mx-auto ${widths[width]} px-gutter`}>
 		<slot />
 	</div>
 </section>

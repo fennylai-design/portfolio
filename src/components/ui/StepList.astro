@@ -1,0 +1,24 @@
+---
+// 步驟清單（12/03 從下一步區抽出）：一張玻璃卡裡由上往下排，項目之間細線分隔
+// 每項：步驟名（20px 粗體）＋說明（18px）
+interface Step {
+	name: string;
+	text: string;
+}
+interface Props {
+	steps: Step[];
+	tone?: "light" | "dark" | "brand";
+	class?: string;
+}
+const { steps, tone = "brand", class: extra = "" } = Astro.props;
+const divider = { light: "divide-ink/10", dark: "divide-white/15", brand: "divide-white/30" };
+---
+
+<ol class={`glass glass--${tone} divide-y ${divider[tone]} px-card-sm sm:px-card ${extra}`}>
+	{steps.map((s) => (
+		<li class="py-6">
+			<p class="text-xl font-bold">{s.name}</p>
+			<p class="mt-2 text-lg">{s.text}</p>
+		</li>
+	))}
+</ol>

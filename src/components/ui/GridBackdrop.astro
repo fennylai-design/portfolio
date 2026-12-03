@@ -1,0 +1,11 @@
+---
+// 網格背景（12/03 從首屏、服務、下一步區抽出）：48px 細線、往四周淡出。放在 Section 裡第一個，內容要加 relative 才會疊在上面
+// tone 跟著底色：light＝亮底、dark＝深藍底、brand＝品牌粉底
+interface Props {
+	tone?: "light" | "dark" | "brand";
+	class?: string;
+}
+const { tone = "light", class: extra = "" } = Astro.props;
+---
+
+<div class={`grid-backdrop ${tone === "light" ? "" : `grid-backdrop--${tone}`} ${extra}`} aria-hidden="true"></div>

@@ -35,11 +35,24 @@
 	--font-sans: "GenSekiGothic", sans-serif;
 	--font-serif: "Noto Serif TC", serif;
 
-	/* --- 圓角（扁平：卡片直角，僅按鈕微圓） --- */
-	--radius-card: 0px; /* 卡片直角，空間感靠色塊／線條／留白 */
-	--radius-btn: 2px; /* 按鈕：近乎直角，銳利有設計感 */
-	--radius-pill: 999px; /* 標籤膠囊（與銳利按鈕對比） */
+	/* --- 圓角（2026-12-03 規範化：以網站現況為基準） --- */
+	--radius-card: 0px; /* 平面資訊卡（Card）：直角，空間感靠色塊／線條 */
+	--radius-btn: 999px; /* 按鈕：膠囊圓角（12/03 Fenny 從 2px 直角改圓角，跟反白按鈕、導覽列一致） */
+	--radius-glass: 1.5rem; /* 玻璃卡（GlassCard）24px：服務卡、流程卡、步驟卡、首屏流程卡 */
+	--radius-nav: 2rem; /* 懸浮導覽列 32px */
+	--radius-pill: 999px; /* 標籤膠囊、反白大按鈕 */
 	--radius-mark: 3px; /* Highlight 螢光筆標記 */
+
+	/* --- 間距：用途名稱（2026-12-03，規範見 200_Reference/brand/brand-design-guide.md 第 4 節）
+	   元件裡寫用途名稱（py-section、px-gutter、mt-header、p-card、gap-grid），不寫數字。
+	   數字刻度只用 Tailwind 的 1／2／3／4／6／8／12／20／28（= 0.25／0.5／0.75／1／1.5／2／3／5／7rem） --- */
+	--spacing-section: 7rem; /* 區塊上下留白（桌機） */
+	--spacing-section-sm: 5rem; /* 區塊上下留白（手機） */
+	--spacing-gutter: 1.5rem; /* 內容左右邊距 */
+	--spacing-header: 3rem; /* 區塊標題組 → 區塊內容 */
+	--spacing-card: 2rem; /* 卡片內距（桌機） */
+	--spacing-card-sm: 1.5rem; /* 卡片內距（手機） */
+	--spacing-grid: 1.5rem; /* 卡片與卡片之間 */
 
 	/* --- 線條：hairline 細線做分隔與「框住一組」 --- */
 	--color-line: rgb(34 29 33 / 0.1); /* ink @ 10% */
@@ -112,6 +125,97 @@
 	font-display: swap;
 	src: url("/portfolio/fonts/GenSekiGothic-Bold.hero.woff2") format("woff2");
 	unicode-range: U+20-7E, U+2013-2014, U+2026, U+2190-2193, U+2605, U+2713, U+3001-3002, U+300C-300D, U+30FB, U+4E00, U+4E0A-4E0B, U+4E0D, U+4E2D, U+4E5F, U+4E86, U+4EBA, U+4EFB, U+4F5C, U+4F60, U+4F8B, U+4F9D, U+500B, U+5011, U+505A, U+50B3, U+50F9, U+5100, U+5165, U+5167, U+51FA, U+5206, U+5230, U+529F, U+52A9, U+52D9, U+5354, U+53D6, U+5408, U+554F, U+55AE, U+5718, U+578B, U+5831, U+589E, U+5957, U+5B8C, U+5B98, U+5BA2, U+5BA4, U+5BC4, U+5C08, U+5C0D-5C0F, U+5C55, U+5DE5, U+5DF2, U+5E6B, U+5EA6, U+5EFA, U+5F85, U+5FC3, U+600E, U+614B, U+6210-6211, U+6236, U+6458, U+64EC, U+6536, U+653E, U+6574, U+65B0, U+65B9, U+65BD, U+66F4, U+6703, U+670D, U+6728, U+672C, U+677F, U+6848, U+6B65, U+6C34, U+6C42, U+6D3E, U+7167, U+7247, U+72C0, U+7406, U+7522, U+7528, U+7684, U+76EE, U+76F4, U+770B, U+78BA, U+7ACB, U+7AEF, U+7BA1, U+7C3D, U+7CFB, U+7D00, U+7D04, U+7D50, U+7D71, U+7DB2, U+7DDA, U+80FD, U+8207, U+8349, U+8655, U+8868, U+8981, U+89E3, U+8A18, U+8A62, U+8A8D, U+8ACB, U+8AEE, U+8B70, U+8B80, U+8B93, U+8FFD, U+901A, U+9031-9032, U+90E8, U+91CD, U+9304, U+958B, U+968A, U+96FB, U+9700, U+9801, U+9805, U+9818, U+9A57, U+9EBC, U+9EDE, U+FF01, U+FF08-FF09, U+FF0B-FF0C, U+FF0F, U+FF1A-FF1B, U+FF1F;
+}
+
+/* ============================================================
+   間距刻度（寫在 <style> 或 .css 裡時用；Tailwind class 直接用數字刻度）
+   一般刻度：網站所有區塊、元件
+   迷你介面刻度（--mini-*）：只准用在示意案例圖（case-shots、thumbs）和首屏流程圖（hero-flow）這種縮小的假介面
+   ============================================================ */
+:root {
+	--space-3xs: 0.25rem; /*  4px icon ↔ 文字 */
+	--space-2xs: 0.5rem; /*  8px 標籤內、緊密的一組 */
+	--space-xs: 0.75rem; /* 12px 標題 → 內文、清單項目之間 */
+	--space-sm: 1rem; /* 16px 段落之間 */
+	--space-md: 1.5rem; /* 24px 卡片內距（手機）、卡片之間 */
+	--space-lg: 2rem; /* 32px 卡片內距（桌機） */
+	--space-xl: 3rem; /* 48px 區塊標題組 → 內容 */
+	--space-2xl: 5rem; /* 80px 區塊上下（手機） */
+	--space-3xl: 7rem; /* 112px 區塊上下（桌機） */
+
+	--mini-1: 0.125rem; /*  2px */
+	--mini-2: 0.25rem; /*  4px */
+	--mini-3: 0.375rem; /*  6px */
+	--mini-4: 0.5rem; /*  8px */
+	--mini-5: 0.75rem; /* 12px */
+	--mini-6: 1rem; /* 16px */
+	--mini-7: 1.25rem; /* 20px */
+}
+
+/* ============================================================
+   玻璃卡（2026-12-03 從 Services／Process／Contact／hero-flow 抽出來，三種底色各一款）
+   用 GlassCard 元件；只有在不能用元件的地方（例如動畫要控制的 li）才直接寫 class
+   ============================================================ */
+.glass {
+	position: relative;
+	border-radius: var(--radius-glass);
+	color: var(--color-ink);
+}
+/* 亮色底（base／surface／首屏）：白色半透明＋白框＋淡陰影 */
+.glass--light {
+	background: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.32));
+	-webkit-backdrop-filter: blur(16px) saturate(170%);
+	backdrop-filter: blur(16px) saturate(170%);
+	border: 1px solid rgb(255 255 255 / 0.75);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.9),
+		inset 0 -1px 0 rgb(255 255 255 / 0.25),
+		0 10px 30px -10px rgb(34 29 33 / 0.18);
+}
+/* 深藍底（night／night-2）：白色 3–9% 漸層＋白框 12% */
+.glass--dark {
+	background: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+	backdrop-filter: blur(18px) saturate(140%);
+	border: 1px solid rgb(255 255 255 / 0.12);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.12),
+		0 20px 40px -20px rgb(0 0 0 / 0.5);
+}
+/* 品牌粉底（下一步區）：白色 15%＋白框 40% */
+.glass--brand {
+	background: rgb(255 255 255 / 0.15);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgb(255 255 255 / 0.4);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.5),
+		0 10px 30px -10px rgb(34 29 33 / 0.25);
+	color: #fff;
+}
+
+/* ============================================================
+   網格背景（GridBackdrop 元件用）：48px 細線，往四周淡出
+   線色跟著底色：亮底用暖黑 4%、深藍底白 7%、粉底白 12%
+   ============================================================ */
+.grid-backdrop {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	--grid-line: rgb(34 29 33 / 0.04);
+	background-image:
+		linear-gradient(var(--grid-line) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+	background-size: 48px 48px;
+	background-position: center top;
+	-webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
+	mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%);
+}
+.grid-backdrop--dark {
+	--grid-line: rgb(255 255 255 / 0.07);
+}
+.grid-backdrop--brand {
+	--grid-line: rgb(255 255 255 / 0.12);
 }
 
 /* ============================================================

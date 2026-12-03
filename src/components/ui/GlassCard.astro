@@ -1,0 +1,18 @@
+---
+// 玻璃卡（12/03 從 Services／Process／Contact／首屏流程卡抽出）：半透明＋模糊＋細白框，圓角 1.5rem
+// tone 跟著所在區塊的底色選：light＝亮色底、dark＝深藍底、brand＝品牌粉底
+// padding：card＝標準內距（手機 1.5rem → 桌機 2rem）；none＝自己排（例如上方縮圖要貼齊邊）
+interface Props {
+	tone?: "light" | "dark" | "brand";
+	padding?: "card" | "none";
+	as?: "div" | "article" | "li" | "ol" | "section";
+	class?: string;
+	[key: string]: unknown;
+}
+const { tone = "light", padding = "card", as: Tag = "div", class: extra = "", ...rest } = Astro.props;
+const pad = { card: "p-card-sm sm:p-card", none: "" };
+---
+
+<Tag class={`glass glass--${tone} ${pad[padding]} ${extra}`} {...rest}>
+	<slot />
+</Tag>

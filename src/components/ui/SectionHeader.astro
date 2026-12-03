@@ -1,0 +1,40 @@
+---
+// 區塊標題組（12/03 從 Services／Cases／Contact／Process／Testimonials 抽出）：大標＋選填副標
+// size：display＝主打區塊的大標（手機 36px → 桌機 60px）；default＝一般區塊標題（30px）
+// 標題組到下面內容的距離由使用的地方加 mt-header（3rem），這個元件不管
+interface Props {
+	title: string;
+	subtitle?: string;
+	size?: "display" | "default";
+	align?: "left" | "center";
+	/** 標題層級，預設 h2 */
+	as?: "h1" | "h2";
+	/** 副標顏色：muted 次要灰（預設）、accent 淺藍（深藍底上用）、inherit 跟著文字色 */
+	subtitleTone?: "muted" | "accent" | "inherit";
+	class?: string;
+}
+const {
+	title,
+	subtitle,
+	size = "default",
+	align = "left",
+	as: Tag = "h2",
+	subtitleTone = "muted",
+	class: extra = "",
+} = Astro.props;
+
+const titleCls = {
+	display: "text-4xl font-bold leading-tight tracking-tight sm:text-6xl sm:leading-tight",
+	default: "text-3xl font-bold leading-tight",
+};
+const subCls = {
+	display: "mt-4 text-xl font-bold sm:text-2xl",
+	default: "mt-4 text-lg",
+};
+const subTone = { muted: "text-ink/70", accent: "text-hl-sky", inherit: "" };
+---
+
+<div class={`${align === "center" ? "text-center" : ""} ${extra}`}>
+	<Tag class={titleCls[size]}>{title}</Tag>
+	{subtitle && <p class={`${subCls[size]} ${subTone[subtitleTone]}`}>{subtitle}</p>}
+</div>

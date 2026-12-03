@@ -1,0 +1,361 @@
+---
+// 元件展示頁（2026-12-03）：品牌網頁設計規範的「活樣本」，直接用網站的真元件，所以永遠跟網站一致
+// 網址：http://localhost:4321/portfolio/lab/components/（只在 localhost 看，正式網站不出現）
+// 規範文件：200_Reference/brand/brand-design-guide.md（設計基礎）、200_Reference/brand/web-components.md（共用元件）
+// 新增或改了共用元件，這頁要一起補
+import Layout from "../../layouts/Layout.astro";
+import Section from "../../components/ui/Section.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import Button from "../../components/ui/Button.astro";
+import Tag from "../../components/ui/Tag.astro";
+import Card from "../../components/ui/Card.astro";
+import GlassCard from "../../components/ui/GlassCard.astro";
+import StepList from "../../components/ui/StepList.astro";
+import GridBackdrop from "../../components/ui/GridBackdrop.astro";
+import Placeholder from "../../components/ui/Placeholder.astro";
+
+if (import.meta.env.PROD) return Astro.redirect(import.meta.env.BASE_URL);
+
+const colors = [
+	{ group: "底色與文字", items: [
+		["base", "#FEFCFA", "頁面底色（近白）"],
+		["surface", "#FAF7F3", "區塊交替底、平面卡"],
+		["ink", "#221D21", "主要文字（正文用 80%）"],
+		["muted", "#8B8589", "日期、標籤、圖說（不可用在正文）"],
+	]},
+	{ group: "深色區段", items: [
+		["night", "#0C3069", "深藍底"],
+		["night-2", "#114599", "深藍底（亮一階）"],
+	]},
+	{ group: "品牌亮點", items: [
+		["brand", "#D9358D", "主亮點：CTA、主標籤"],
+		["brand-deep", "#A82568", "按下時的深粉"],
+		["blue", "#1D80DC", "連結、icon"],
+		["darkblue", "#114599", "深色標籤、重點"],
+	]},
+	{ group: "淺色標記", items: [
+		["hl-sky", "#D0E6FA", "天藍螢光筆；深藍底上的點綴字"],
+		["hl-pink", "#F7D0E5", "粉色螢光筆；按鈕 hover 底"],
+		["pink-50", "#FDF0F6", "最淺粉：反白按鈕 hover"],
+	]},
+];
+
+const type = [
+	["展示大標 display", "手機 36px → 桌機 60px", "text-4xl sm:text-6xl", "text-4xl font-bold leading-tight tracking-tight sm:text-6xl"],
+	["首屏大標 H1", "32 → 48 → 60px", "text-[2rem] md:text-5xl lg:text-6xl", "text-[2rem] font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl"],
+	["區塊標題 H2", "30px", "text-3xl", "text-3xl font-bold leading-tight"],
+	["主打卡片標題", "30px", "text-3xl", "text-3xl font-bold leading-tight tracking-tight"],
+	["小標 H3", "20px", "text-xl", "text-xl font-bold leading-snug"],
+	["內文", "18px", "text-lg", "text-lg text-ink/80"],
+	["次要內文", "16px", "text-[16px]", "text-[16px] text-ink/80"],
+	["註解", "14px", "text-sm", "text-sm text-muted"],
+	["標籤", "12px", "text-xs", "text-xs font-semibold text-muted"],
+];
+
+const space = [
+	["3xs", "0.25rem", "4px", "1", "icon ↔ 文字"],
+	["2xs", "0.5rem", "8px", "2", "標籤內、緊密的一組"],
+	["xs", "0.75rem", "12px", "3", "標題 → 內文、清單項目之間"],
+	["sm", "1rem", "16px", "4", "段落之間、標題 → 副標"],
+	["md", "1.5rem", "24px", "6", "卡片內距（手機）、卡片之間、左右邊距"],
+	["lg", "2rem", "32px", "8", "卡片內距（桌機）"],
+	["xl", "3rem", "48px", "12", "區塊標題組 → 內容"],
+	["2xl", "5rem", "80px", "20", "區塊上下（手機）"],
+	["3xl", "7rem", "112px", "28", "區塊上下（桌機）"],
+];
+
+const semantic = [
+	["py-section / pt-section", "7rem", "區塊上下留白（桌機）"],
+	["pb-section-sm", "5rem", "區塊下留白（手機）"],
+	["px-gutter", "1.5rem", "內容左右邊距"],
+	["mt-header", "3rem", "區塊標題組 → 內容"],
+	["p-card-sm → sm:p-card", "1.5 → 2rem", "卡片內距"],
+	["gap-grid", "1.5rem", "卡片之間"],
+];
+
+const mini = ["0.125", "0.25", "0.375", "0.5", "0.75", "1", "1.25"];
+
+const radii = [
+	["card", "0", "平面資訊卡"],
+	["btn", "999px", "按鈕（膠囊）"],
+	["mark", "3px", "螢光筆標記"],
+	["glass", "1.5rem", "玻璃卡"],
+	["nav", "2rem", "懸浮導覽列"],
+	["pill", "999px", "標籤、反白大按鈕"],
+];
+
+const demoSteps = [
+	{ name: "1. 預約免費諮詢", text: "30 分鐘，聊聊你現在怎麼管理專案。" },
+	{ name: "2. 收到建議與報價", text: "一週內寄給你，看完再決定。" },
+	{ name: "3. 開始導入", text: "分階段上線，邊用邊調整。" },
+];
+
+const siteOnly = [
+	["首屏流程圖", "hero-flow/", "/portfolio/lab/hero-flow/"],
+	["首屏流程卡片", "hero-flow/*Card", "/portfolio/lab/hero-cards/"],
+	["首屏光暈", "content/hero-glows.ts", "/portfolio/lab/hero-glows/"],
+	["案例封面", "sections/thumbs/", "/portfolio/lab/case-thumbs/"],
+	["室內設計案例圖", "sections/case-shots/Interior*", "/portfolio/lab/interior-shots/"],
+	["律師事務所案例圖", "sections/case-shots/Law*", "/portfolio/lab/law-shots/"],
+];
+---
+
+<Layout title="元件展示 — Fenny 品牌網頁規範">
+	<!-- 頁首 -->
+	<Section tone="base">
+		<p class="text-sm font-semibold text-muted">LAB · 2026-12-03</p>
+		<h1 class="mt-2 text-4xl font-bold leading-tight tracking-tight sm:text-6xl">品牌網頁元件</h1>
+		<p class="mt-4 max-w-2xl text-lg text-ink/80">
+			作品集、銷售頁、模板頁、陪跑服務頁共用的設計基礎與元件。這頁直接用網站的元件組成，看到什麼就是什麼。
+			文字規範在 <code class="text-sm">200_Reference/brand/</code>。
+		</p>
+		<nav class="mt-8 flex flex-wrap gap-3 text-sm">
+			{["色彩", "字級", "間距", "圓角", "按鈕", "標籤", "卡片", "玻璃卡", "區塊標題", "步驟清單", "文字標記", "網站專屬"].map((t) => (
+				<a href={`#${t}`} class="rounded-pill border border-ink/10 px-4 py-1 text-ink/80 hover:border-brand hover:text-brand">{t}</a>
+			))}
+		</nav>
+	</Section>
+
+	<!-- 1. 色彩 -->
+	<Section id="色彩" tone="surface">
+		<SectionHeader title="1. 色彩" subtitle="Tailwind 用色名（bg-brand、text-ink/80），不要寫色碼。" />
+		<div class="mt-header space-y-8">
+			{colors.map((g) => (
+				<div>
+					<h3 class="text-xl font-bold">{g.group}</h3>
+					<div class="mt-3 grid grid-cols-2 gap-grid sm:grid-cols-4">
+						{g.items.map(([name, hex, use]) => (
+							<div>
+								<div class="h-20 border border-ink/10" style={`background:${hex}`}></div>
+								<p class="mt-2 text-sm font-bold">{name}</p>
+								<p class="text-sm text-muted">{hex}</p>
+								<p class="mt-1 text-sm text-ink/80">{use}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
+	</Section>
+
+	<!-- 2. 字級 -->
+	<Section id="字級" tone="base">
+		<SectionHeader title="2. 字級" subtitle="全站只用源石黑體一種字（中英數都用它）；字重只用 400 與 700。合作流程的步驟數字用 Anton。" />
+		<div class="mt-header divide-y divide-ink/10 border-y border-ink/10">
+			{type.map(([name, size, tw, cls]) => (
+				<div class="grid gap-2 py-6 sm:grid-cols-[12rem_1fr] sm:gap-6">
+					<div>
+						<p class="text-sm font-bold">{name}</p>
+						<p class="text-sm text-muted">{size}</p>
+						<p class="text-xs text-muted">{tw}</p>
+					</div>
+					<p class={cls}>把工作流程交給系統</p>
+				</div>
+			))}
+		</div>
+	</Section>
+
+	<!-- 3. 間距 -->
+	<Section id="間距" tone="surface">
+		<SectionHeader title="3. 間距" subtitle="1rem = 16px。只從刻度取值，元件裡優先寫用途名稱。" />
+		<div class="mt-header grid gap-12 lg:grid-cols-2">
+			<div>
+				<h3 class="text-xl font-bold">刻度</h3>
+				<div class="mt-3 space-y-3">
+					{space.map(([n, rem, px, tw, use]) => (
+						<div class="grid grid-cols-[3rem_8rem_1fr] items-center gap-3 text-sm">
+							<span class="font-bold">{n}</span>
+							<span class="text-muted">{rem}・{px}・{tw}</span>
+							<span class="flex items-center gap-3">
+								<span class="h-3 shrink-0 bg-brand" style={`width:${rem}`}></span>
+								<span class="text-ink/80">{use}</span>
+							</span>
+						</div>
+					))}
+				</div>
+			</div>
+			<div>
+				<h3 class="text-xl font-bold">用途名稱</h3>
+				<div class="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+					{semantic.map(([cls, v, use]) => (
+						<div class="grid grid-cols-[12rem_5rem_1fr] gap-3 py-3 text-sm">
+							<code class="font-bold">{cls}</code>
+							<span class="text-muted">{v}</span>
+							<span class="text-ink/80">{use}</span>
+						</div>
+					))}
+				</div>
+				<h3 class="mt-8 text-xl font-bold">迷你介面刻度</h3>
+				<p class="mt-3 text-sm text-ink/80">只准用在案例圖與首屏流程圖這種縮小的假介面，CSS 寫 <code>var(--mini-1)</code>～<code>var(--mini-7)</code>。</p>
+				<div class="mt-3 flex flex-wrap items-end gap-4">
+					{mini.map((r, i) => (
+						<div class="text-center text-xs text-muted">
+							<div class="mx-auto bg-blue" style={`width:${r}rem;height:${r}rem`}></div>
+							<p class="mt-2">mini-{i + 1}<br />{r}rem</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<!-- 4. 圓角 -->
+	<Section id="圓角" tone="base">
+		<SectionHeader title="4. 圓角與陰影" subtitle="資訊卡直角；按鈕、標籤膠囊；玻璃卡、導覽列、膠囊用大圓角。陰影只出現在玻璃卡、導覽列、反白大按鈕。" />
+		<div class="mt-header grid grid-cols-2 gap-grid sm:grid-cols-3 lg:grid-cols-6">
+			{radii.map(([n, v, use]) => (
+				<div>
+					<div class="h-20 border border-brand bg-hl-pink" style={`border-radius:${v === "0" ? "0" : v}`}></div>
+					<p class="mt-2 text-sm font-bold">rounded-{n}</p>
+					<p class="text-sm text-muted">{v}</p>
+					<p class="text-sm text-ink/80">{use}</p>
+				</div>
+			))}
+		</div>
+	</Section>
+
+	<!-- 5. 按鈕 -->
+	<Section id="按鈕" tone="surface">
+		<SectionHeader title="5. 按鈕 Button" subtitle="一個畫面最多一顆 primary。互動只靠顏色，不浮起。外部連結加 external。" />
+		<div class="mt-header space-y-8">
+			{(["primary", "secondary", "tertiary"] as const).map((v) => (
+				<div class="grid items-center gap-4 sm:grid-cols-[8rem_1fr]">
+					<p class="text-sm font-bold">{v}</p>
+					<div class="flex flex-wrap items-center gap-4">
+						<Button variant={v}>預約諮詢</Button>
+						{v !== "tertiary" && <Button variant={v} size="lg">預約諮詢</Button>}
+						{v !== "tertiary" && <Button variant={v} size="xl">預約諮詢</Button>}
+						<Button variant={v} disabled>停用</Button>
+					</div>
+				</div>
+			))}
+		</div>
+		<div class="relative mt-8 overflow-hidden bg-brand p-card text-white">
+			<p class="text-sm font-bold">inverse（只用在品牌粉滿版區）</p>
+			<div class="mt-4 flex flex-wrap gap-4">
+				<Button variant="inverse" href="#">預約免費諮詢</Button>
+				<Button variant="inverse" disabled>停用</Button>
+			</div>
+		</div>
+	</Section>
+
+	<!-- 6. 標籤 -->
+	<Section id="標籤" tone="base">
+		<SectionHeader title="6. 標籤 Tag" subtitle="膠囊形、12px 粗體。顏色綁意義，全站一致：產業用 ink。" />
+		<div class="mt-header flex flex-wrap gap-3">
+			<Tag color="pink">pink</Tag>
+			<Tag color="blue">blue</Tag>
+			<Tag color="darkblue">darkblue</Tag>
+			<Tag color="ink">室內設計</Tag>
+		</div>
+	</Section>
+
+	<!-- 7. 平面卡 -->
+	<Section id="卡片" tone="base" class="border-t border-ink/10">
+		<SectionHeader title="7. 平面資訊卡 Card" subtitle="直角、無陰影。資訊密的內容（規格、FAQ、案例段落）用這個。" />
+		<div class="mt-header grid gap-grid md:grid-cols-2">
+			<Card variant="fill">
+				<h3 class="text-xl font-bold">fill：surface 色塊</h3>
+				<p class="mt-3 text-lg text-ink/80">用底色圈出一組內容，放在 base 底上。</p>
+			</Card>
+			<Card variant="outline">
+				<h3 class="text-xl font-bold">outline：細線框</h3>
+				<p class="mt-3 text-lg text-ink/80">用 10% 暖黑細線框出一組，放在 surface 底上也可以。</p>
+			</Card>
+		</div>
+	</Section>
+
+	<!-- 8. 玻璃卡 -->
+	<Section id="玻璃卡" tone="base" class="relative overflow-hidden">
+		<GridBackdrop tone="light" />
+		<div class="relative">
+			<SectionHeader title="8. 玻璃卡 GlassCard" subtitle="主打內容用。tone 跟著所在區塊的底色選。" />
+			<div class="mt-header grid gap-grid md:grid-cols-2">
+				<GlassCard tone="light">
+					<h3 class="text-xl font-bold">light：亮色底</h3>
+					<p class="mt-3 text-lg text-ink/80">首屏流程卡、亮色區的主打卡。</p>
+				</GlassCard>
+				<GlassCard tone="light" padding="none" class="overflow-hidden">
+					<div class="h-20 border-b border-ink/10 bg-hl-sky/60"></div>
+					<div class="p-card-sm sm:p-card">
+						<h3 class="text-xl font-bold">padding="none"</h3>
+						<p class="mt-3 text-lg text-ink/80">上方縮圖貼齊卡片邊時用，內容自己加 p-card。</p>
+					</div>
+				</GlassCard>
+			</div>
+		</div>
+	</Section>
+	<Section tone="night-2" class="relative overflow-hidden">
+		<GridBackdrop tone="dark" />
+		<div class="relative">
+			<SectionHeader title="dark：深藍底" subtitle="服務方案、合作流程用這款" size="display" align="center" subtitleTone="accent" />
+			<div class="mt-header grid gap-grid md:grid-cols-3">
+				{["專案管理", "客戶協作", "團隊分工"].map((t) => (
+					<GlassCard tone="dark" as="article">
+						<h3 class="text-3xl font-bold leading-tight tracking-tight">{t}</h3>
+						<p class="mt-3 text-lg text-ink/85">一句話說明會得到什麼。</p>
+						<ul class="mt-6 space-y-3">
+							{["第一項做什麼", "第二項做什麼"].map((d) => (
+								<li class="flex items-baseline gap-3 text-base text-ink/90">
+									<span class="h-1.5 w-1.5 shrink-0 translate-y-[-2px] bg-hl-sky" aria-hidden="true"></span>{d}
+								</li>
+							))}
+						</ul>
+					</GlassCard>
+				))}
+			</div>
+		</div>
+	</Section>
+
+	<!-- 9. 區塊標題 -->
+	<Section id="區塊標題" tone="surface">
+		<p class="text-sm font-bold text-muted">9. 區塊標題 SectionHeader</p>
+		<div class="mt-6 space-y-12">
+			<SectionHeader title="default：一般區塊標題" subtitle="30px 粗體，副標 18px 灰字" />
+			<SectionHeader title="display：主打區塊" subtitle="手機 36px、桌機 60px" size="display" align="center" />
+		</div>
+	</Section>
+
+	<!-- 10. 步驟清單（品牌粉區） -->
+	<Section id="步驟清單" tone="brand" class="relative overflow-hidden">
+		<GridBackdrop tone="brand" />
+		<div class="relative">
+			<SectionHeader title="10. 步驟清單 StepList" subtitle="品牌粉滿版區＋glass brand＋反白按鈕，是「下一步」區的固定組合" size="display" align="center" subtitleTone="inherit" />
+			<StepList steps={demoSteps} tone="brand" class="mx-auto mt-header max-w-2xl" />
+			<div class="mt-12 text-center">
+				<Button variant="inverse" href="#">預約免費諮詢</Button>
+			</div>
+		</div>
+	</Section>
+
+	<!-- 11. 文字標記 -->
+	<Section id="文字標記" tone="base">
+		<SectionHeader title="11. 文字標記" subtitle="一句話最多畫 1–2 個重點。" />
+		<div class="mt-header space-y-8 text-lg">
+			<p><code class="text-sm text-muted">.mark-sky / .mark-pink</code><br />
+				把<span class="mark-sky">報價流程</span>交給系統，你只要<span class="mark-pink">做決定</span>。</p>
+			<p class="is-hl-on text-2xl font-bold"><code class="block text-sm font-normal text-muted">.hl-marker（首屏副標，捲到時劃上）</code>
+				讓 AI <mark class="hl-marker">接手重複的事</mark></p>
+			<blockquote class="quote">工具是為了讓人回到真正重要的事。<br /><span class="text-sm text-muted">— 引言 .quote</span></blockquote>
+		</div>
+	</Section>
+
+	<!-- 12. 佔位 -->
+	<Section tone="surface">
+		<SectionHeader title="12. 佔位框 Placeholder" subtitle="還沒定的照片、Logo、畫面。上線前要清掉。" />
+		<Placeholder label="案例畫面" class="mt-header h-40" />
+	</Section>
+
+	<!-- 13. 網站專屬 -->
+	<Section id="網站專屬" tone="base">
+		<SectionHeader title="13. 網站專屬元件" subtitle="只屬於作品集網站，規範寫在網站的 design-principles.md。各有自己的調整頁。" />
+		<div class="mt-header grid gap-grid sm:grid-cols-2 lg:grid-cols-3">
+			{siteOnly.map(([name, path, href]) => (
+				<a href={href} class="block border border-ink/10 p-card-sm transition-colors hover:border-brand">
+					<p class="text-xl font-bold">{name}</p>
+					<p class="mt-2 text-sm text-muted">{path}</p>
+				</a>
+			))}
+		</div>
+	</Section>
+</Layout>

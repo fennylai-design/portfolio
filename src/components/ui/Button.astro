@@ -1,8 +1,10 @@
 ---
 interface Props {
-	variant?: "primary" | "secondary" | "tertiary";
+	variant?: "primary" | "secondary" | "tertiary" | "inverse";
 	size?: "md" | "lg" | "xl";
 	href?: string;
+	/** 另開新分頁（外部連結，例如 Cal.com 預約） */
+	external?: boolean;
 	disabled?: boolean;
 	class?: string;
 }
@@ -11,17 +13,19 @@ const {
 	variant = "primary",
 	size = "md",
 	href = "#",
+	external = false,
 	disabled = false,
 	class: extra = "",
 } = Astro.props;
 
 const isText = variant === "tertiary";
+const isInverse = variant === "inverse";
 
 // 無障礙焦點框（只給鍵盤聚焦，滑鼠點不出現）
 const focus =
 	"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-base";
 
-// 方塊按鈕：高度看 size（md/lg 40px、xl 56px）、2px 直角、無陰影，互動靠顏色（transition-colors）
+// 方塊按鈕：高度看 size（md/lg 40px、xl 56px）、膠囊圓角（12/03 改）、無陰影，互動靠顏色（transition-colors）
 const boxedBase = `inline-flex items-center justify-center rounded-btn font-bold transition-colors duration-200 ${focus}`;
 
 const sizes = {
@@ -49,17 +53,28 @@ const tertiaryCls = `inline-flex items-center font-bold text-brand no-underline 
 const tertiaryDisabled =
 	"inline-flex items-center font-bold text-muted no-underline opacity-40 pointer-events-none";
 
+// Inverse 反白大按鈕（12/03 從下一步區抽出）：只用在品牌粉滿版區，白底粉字、膠囊形、56px 高、淡陰影
+// Default 白底粉字 → Hover 最淺粉底 → Active 深粉字；焦點框用白色（粉底上看得到）
+const inverseCls =
+	"inline-flex h-14 items-center justify-center rounded-pill bg-white px-12 text-lg font-bold text-brand shadow-[0_10px_30px_-10px_rgb(34_29_33/0.25)] transition-colors duration-200 hover:bg-pink-50 active:text-brand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand";
+const inverseDisabled =
+	"inline-flex h-14 items-center justify-center rounded-pill bg-white/60 px-12 text-lg font-bold text-brand opacity-40 pointer-events-none";
+
 let cls: string;
-if (isText) {
+if (isInverse) {
+	cls = `${disabled ? inverseDisabled : inverseCls} ${extra}`;
+} else if (isText) {
 	cls = `${disabled ? tertiaryDisabled : tertiaryCls} ${extra}`;
 } else {
-	const v = disabled ? boxedDisabled[variant] : boxedVariants[variant];
+	const v = disabled ? boxedDisabled[variant as "primary" | "secondary"] : boxedVariants[variant as "primary" | "secondary"];
 	cls = `${boxedBase} ${sizes[size]} ${v} ${extra}`;
 }
 ---
 
 <a
 	href={disabled ? undefined : href}
+	target={external ? "_blank" : undefined}
+	rel={external ? "noopener" : undefined}
 	class={cls}
 	aria-disabled={disabled ? "true" : undefined}
 	tabindex={disabled ? "-1" : undefined}
