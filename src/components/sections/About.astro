@@ -21,9 +21,9 @@ import "../../styles/hero-flow.css";
 	<!-- 11/26 版型：左大照片，右邊大標 → 短介紹 → 底部數字列（數字列貼齊照片底部） -->
 	<div class="grid gap-8 md:grid-cols-[5fr_7fr] md:gap-12">
 		{about.photo ? (
-			<img src={asset(about.photo)} alt={about.photoAlt} width="1000" height="1000" loading="lazy" class="aspect-[4/5] w-full rounded-glass object-cover object-[50%_40%] md:aspect-auto md:h-full" />
+			<img src={asset(about.photo)} alt={about.photoAlt} width="1000" height="1000" loading="lazy" class="aspect-[4/5] w-full rounded-frame object-cover object-[50%_40%] md:aspect-auto md:h-full" />
 		) : (
-			<Placeholder label={about.photoPlaceholder} class="aspect-[4/5] w-full rounded-glass" />
+			<Placeholder label={about.photoPlaceholder} class="aspect-[4/5] w-full rounded-frame" />
 		)}
 		<div class="flex flex-col">
 			<h2 class="text-4xl font-bold leading-tight sm:text-5xl sm:leading-tight">

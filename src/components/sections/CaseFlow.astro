@@ -11,7 +11,7 @@ interface Props {
 const { flow, frontLabel = "新人看到的", backLabel = "團隊內部" } = Astro.props;
 ---
 
-<figure class="rounded-glass bg-white p-card-sm" aria-label="流程圖">
+<figure class="rounded-frame bg-white p-card-sm" aria-label="流程圖">
 	{/* 電腦版：橫排 */}
 	<div class="hidden md:grid" style={`grid-template-columns: 4.5rem repeat(${flow.length}, minmax(0, 1fr)); row-gap: var(--space-xs); column-gap: var(--space-2xs);`}>
 		<div></div>
@@ -73,7 +73,7 @@ const { flow, frontLabel = "新人看到的", backLabel = "團隊內部" } = Ast
 		background: var(--color-muted);
 	}
 	.cell {
-		border-radius: 0.75rem;
+		border-radius: var(--radius-frame);
 		padding: var(--space-2xs) var(--space-xs);
 		font-size: 0.8125rem;
 		line-height: 1.45;

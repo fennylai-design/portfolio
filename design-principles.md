@@ -81,7 +81,7 @@
 - [ ] 長段落 ≤ 約 40 字寬
 
 **質感**
-- [ ] 圓角只用 card／btn／mark／glass／nav／pill 六種
+- [ ] 圓角只用 card／btn／mark／frame／glass／nav／pill 七種
 - [ ] 陰影只在玻璃卡、導覽列、反白按鈕
 - [ ] 顏色用色名，不寫色碼（案例圖的假介面除外）
 

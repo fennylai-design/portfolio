@@ -38,6 +38,7 @@
 	/* --- 圓角（2026-12-03 規範化：以網站現況為基準） --- */
 	--radius-card: 0px; /* 平面資訊卡（Card）：直角，空間感靠色塊／線條 */
 	--radius-btn: 999px; /* 按鈕：膠囊圓角（12/03 Fenny 從 2px 直角改圓角，跟反白按鈕、導覽列一致） */
+	--radius-frame: 1rem; /* 內容框 16px：照片、縮圖框、引言框、流程圖框、佔位框、案例內頁表格（12/03 Fenny 加，維持原本 rounded-2xl 的長相） */
 	--radius-glass: 1.5rem; /* 玻璃卡（GlassCard）24px：服務卡、流程卡、步驟卡、首屏流程卡 */
 	--radius-nav: 2rem; /* 懸浮導覽列 32px */
 	--radius-pill: 999px; /* 標籤膠囊、反白大按鈕 */
