@@ -5,24 +5,13 @@
 // 動態（11/27 Fenny 改）：只分「以前」「現在」兩張大卡依序出現，不再一層層跳。原本：每個元素有 data-at（毫秒），捲進畫面時依時間亮起，只播一次（11/27）；沒有 JS 或開了減少動態，直接顯示完成畫面。
 // 寬版：三欄橫排；窄版（手機）：三站改直排，以前、現在變上下兩張。調整用 /portfolio/lab/case-thumbs/
 import "../../../styles/hero-flow.css";
+import "../../../styles/solo-shot.css";
 import { svg, type IconName } from "../../hero-flow/icons";
 import Agents from "../../hero-flow/Agents.astro";
-import { asset } from "../../../lib/asset";
-import { humanIcon } from "./solo-shared";
+import { humanIcon, notionIcon, toolSvg, ARROW_V as ARROW, type SoloTool } from "./solo-shared";
 
-// AI 串接的工具小圖示：只用代表色＋簡化圖形，不放官方 logo（Notion 用 public/cases/notion.svg）
-type Tool = "mail" | "cal" | "notion" | "daily" | "web" | "slides" | "pdf";
-const toolSvg: Record<Exclude<Tool, "notion">, string> = {
-	mail: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="#ea4335"/><path d="M5.5 8l6.5 5 6.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-	cal: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" fill="#4285f4"/><path d="M3 9h18" stroke="#fff" stroke-width="1.6"/><rect x="7" y="12" width="3" height="3" rx=".6" fill="#fff"/></svg>',
-	daily: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#f6b400"/><path d="M8 8h8M8 11.5h8M8 15h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>',
-	web: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#14a3a3"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19" fill="none" stroke="#fff" stroke-width="1.4"/></svg>',
-	slides: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="2.5" fill="#f4a020"/><rect x="6" y="8" width="12" height="7" rx="1" fill="#fff"/><path d="M12 19v2.5" stroke="#f4a020" stroke-width="2"/></svg>',
-	pdf: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#d93025"/><text x="12" y="15.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff" font-family="sans-serif">PDF</text></svg>',
-};
-const notionIcon = asset("/cases/notion.svg");
-// 跟首屏同一套虛線箭頭：起點圓點＋粉色虛線＋三角
-const ARROW = '<svg width="12" height="44" viewBox="0 0 12 44" aria-hidden="true"><circle cx="6" cy="4" r="3" class="hf-node" /><path d="M6 10V32" class="hf-line" /><path d="M1.5 33L6 42L10.5 33z" class="hf-node" /></svg>';
+// AI 串接的工具小圖示、虛線箭頭都在 solo-shared.ts
+type Tool = Extract<SoloTool, "mail" | "cal" | "notion" | "daily" | "web" | "slides" | "pdf">;
 
 type Stage = { icon: IconName; label: string };
 const stages: Stage[] = [
@@ -65,11 +54,11 @@ interface Props {
 const { compact = false } = Astro.props;
 ---
 
-<div class:list={["sf", { "sf--compact": compact }]} data-sf>
+<div class:list={["so sf", { "sf--compact": compact }]} data-sf>
 	{/* 以前 */}
-	<section class="sf-row sf-row--before" data-at="0">
+	<section class="so-row so-row--before" data-at="0">
 		<header class="sf-head">
-			<p class="sf-title"><span class="sf-tag">以前</span>每一步都自己來</p>
+			<p class="so-title"><span class="so-tag">以前</span>每一步都自己來</p>
 			<div class="sf-time">
 				<span class="sf-time-text num">2–3 小時</span>
 			</div>
@@ -89,13 +78,13 @@ const { compact = false } = Astro.props;
 				</li>
 			))}
 		</ol>
-		<p class="sf-note sf-note--before">資訊分散在好幾個平台，零碎時間花一花；光做就很累，沒時間調整改善</p>
+		<p class="so-note so-note--before">資訊分散在好幾個平台，零碎時間花一花；光做就很累，沒時間調整改善</p>
 	</section>
 
 	{/* 現在 */}
-	<section class="sf-row sf-row--after" data-at="450">
+	<section class="so-row sf-row--after" data-at="450">
 		<header class="sf-head">
-			<p class="sf-title"><span class="sf-tag sf-tag--after">現在</span>AI 先整理，人負責審核與決策</p>
+			<p class="so-title"><span class="so-tag so-tag--after">現在</span>AI 先整理，人負責審核與決策</p>
 			<div class="sf-time">
 				<span class="sf-time-text sf-time-text--after num">15–30 分鐘</span>
 			</div>
@@ -140,7 +129,7 @@ const { compact = false } = Astro.props;
 
 		{/* 人：一整張白卡，三站的審核排在一起 */}
 		<div class="hf-card sf-human-card">
-			<p class="sf-human-head"><span class="sf-avatar"><img src={humanIcon} alt="人" width="28" height="35" /></span><span class="font-bold">審核與決策</span></p>
+			<p class="sf-human-head"><span class="so-avatar"><img src={humanIcon} alt="人" width="28" height="35" /></span><span class="font-bold">審核與決策</span></p>
 			<ol class="sf-human-cols">
 				{stages.map((s, i) => (
 					<li class="sf-human-item">
@@ -160,44 +149,25 @@ const { compact = false } = Astro.props;
 			</p>
 			<ul class="sf-memory-list">
 				{memory.map((m) => (
-					<li class="sf-memory-item"><span class="sf-plus">+1</span>{m}</li>
+					<li class="so-loop"><span class="so-plus">+1</span>{m}</li>
 				))}
 			</ul>
 		</div>
-		<p class="sf-note sf-note--after">省下來的心力，花在每一次怎麼優化得更好</p>
+		<p class="so-note so-note--after">省下來的心力，花在每一次怎麼優化得更好</p>
 	</section>
 </div>
 
 <style>
 	/* 卡片縮圖版 */
-	.sf--compact .sf-row--before,
+	.sf--compact .so-row--before,
 	.sf--compact .sf-head,
 	.sf--compact .sf-memory,
-	.sf--compact .sf-note,
+	.sf--compact .so-note,
 	.sf--compact .sf-arrow-label {
 		display: none;
 	}
 	.sf--compact .sf-row--after .sf-cols {
 		margin-top: 0;
-	}
-	.num {
-		font-variant-numeric: tabular-nums;
-	}
-	.sf {
-		container-type: inline-size;
-		display: grid;
-		gap: 1rem;
-		color: var(--color-ink);
-	}
-	.sf-row {
-		padding: 1.125rem;
-		border-radius: 20px;
-		background: #fff;
-		box-shadow: 0 1px 2px rgb(34 29 33 / 0.04), 0 8px 24px rgb(34 29 33 / 0.06);
-	}
-	.sf-row--before {
-		background: #f6f4f2;
-		box-shadow: inset 0 0 0 1px rgb(34 29 33 / 0.06);
 	}
 
 	/* 標題列＋耗時條 */
@@ -207,30 +177,12 @@ const { compact = false } = Astro.props;
 		align-items: baseline;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.25rem 0.75rem;
-	}
-	.sf-title {
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
-		font-size: 15px;
-		font-weight: 700;
-	}
-	.sf-tag {
-		white-space: nowrap;
-		font-family: ui-monospace, "SF Mono", Menlo, var(--font-sans), monospace; /* 中文字落到源石黑體，不跳系統字 */
-		font-size: 11px;
-		font-weight: 600;
-		letter-spacing: 0.14em;
-		color: var(--color-muted);
-	}
-	.sf-tag--after {
-		color: var(--color-brand);
+		gap: var(--mini-2) var(--mini-5);
 	}
 	.sf-time {
 		display: flex;
 		align-items: center;
-		gap: 0.625rem;
+		gap: var(--mini-5);
 	}
 	.sf-time {
 		justify-content: flex-end;
@@ -249,19 +201,19 @@ const { compact = false } = Astro.props;
 	/* 三站 */
 	.sf-cols {
 		display: grid;
-		gap: 1rem;
-		margin-top: 1rem;
+		gap: var(--mini-6);
+		margin-top: var(--mini-6);
 	}
 	.sf-col {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 		min-width: 0;
 	}
 	.sf-stop {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 	}
 	.sf-dot {
 		display: inline-flex;
@@ -281,7 +233,7 @@ const { compact = false } = Astro.props;
 	}
 	.sf-stop-label {
 		display: inline-flex;
-		gap: 0.375rem;
+		gap: var(--mini-3);
 		font-size: 13px;
 		font-weight: 700;
 	}
@@ -296,13 +248,13 @@ const { compact = false } = Astro.props;
 	.sf-items {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.375rem;
+		gap: var(--mini-3);
 	}
 	.sf-chip {
 		display: inline-flex;
 		align-items: center;
-		gap: 4px;
-		padding: 3px 9px;
+		gap: var(--mini-2);
+		padding: var(--mini-2) var(--mini-4);
 		border-radius: 999px;
 		background: #fff;
 		box-shadow: inset 0 0 0 1px rgb(34 29 33 / 0.1);
@@ -323,13 +275,13 @@ const { compact = false } = Astro.props;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 0.375rem;
-		padding: 0.625rem 0.75rem;
-		border-radius: 14px;
+		gap: var(--mini-3);
+		padding: var(--mini-5) var(--mini-5);
+		border-radius: 1rem;
 	}
 	/* AI 產出：跟首屏一樣的深色卡＋Claude、Codex 頭像 */
 	.sf-box--ai {
-		gap: 0.5rem;
+		gap: var(--mini-4);
 		background: var(--color-ink);
 		color: #fefcfa;
 		box-shadow: 0 2px 4px rgb(34 29 33 / 0.12), 0 12px 24px -10px rgb(34 29 33 / 0.35);
@@ -337,7 +289,7 @@ const { compact = false } = Astro.props;
 	.sf-ai-head {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 	}
 	.sf-ai-name {
 		font-size: 12px;
@@ -354,19 +306,6 @@ const { compact = false } = Astro.props;
 	.sf-box--ai .sf-chip > span {
 		color: #f27bb8;
 	}
-	/* 人：預設頭像 */
-	.sf-avatar img {
-		width: auto;
-		height: 24px;
-	}
-	.sf-avatar {
-		display: inline-flex;
-		flex: none;
-		align-items: center;
-		justify-content: center;
-		width: 20px;
-		height: 24px;
-	}
 	/* AI 卡同一排等高 */
 	.sf-box--ai {
 		flex: 1;
@@ -381,7 +320,7 @@ const { compact = false } = Astro.props;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		gap: 0.75rem;
+		gap: var(--mini-5);
 		min-height: 52px;
 	}
 	.sf-arrow {
@@ -393,7 +332,7 @@ const { compact = false } = Astro.props;
 	.sf-back {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.375rem;
+		gap: var(--mini-3);
 	}
 	.sf-arrow-label {
 		font-size: 11px;
@@ -403,32 +342,32 @@ const { compact = false } = Astro.props;
 	}
 	/* 會前準備：往下、往上兩支並排 */
 	.sf-link:nth-child(2) {
-		gap: 1.5rem;
+		gap: var(--space-md);
 	}
 	/* 人：一整張白卡 */
 	.sf-human-card {
-		padding: 0.75rem 0.875rem;
-		border-radius: 16px;
+		padding: var(--mini-5) var(--mini-6);
+		border-radius: 1rem;
 	}
 	.sf-human-head {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 		font-size: 13px;
 	}
 	.sf-human-cols {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.5rem;
-		margin-top: 0.625rem;
+		gap: var(--mini-4);
+		margin-top: var(--mini-5);
 	}
 	.sf-human-item {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.375rem;
-		padding: 0.5rem;
-		border-radius: 10px;
+		gap: var(--mini-3);
+		padding: var(--mini-4);
+		border-radius: 1rem;
 		background: var(--color-pink-50);
 	}
 	.sf-human-num {
@@ -439,15 +378,15 @@ const { compact = false } = Astro.props;
 	/* AI 串接的工具小卡 */
 	.sf-tools {
 		display: grid;
-		gap: 0.375rem;
+		gap: var(--mini-3);
 		width: 100%;
 	}
 	.sf-tool {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.4rem 0.5rem;
-		border-radius: 10px;
+		gap: var(--mini-4);
+		padding: var(--mini-3) var(--mini-4);
+		border-radius: 1rem;
 		background: rgb(255 255 255 / 0.08);
 		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
 	}
@@ -462,7 +401,7 @@ const { compact = false } = Astro.props;
 		background: #fff;
 	}
 	.sf-tool-ico--notion {
-		padding: 4px;
+		padding: var(--mini-2);
 	}
 	.sf-tool-text {
 		min-width: 0;
@@ -476,7 +415,7 @@ const { compact = false } = Astro.props;
 		color: #f27bb8;
 	}
 	.sf-who {
-		padding: 1px 8px;
+		padding: var(--mini-1) var(--mini-4);
 		border-radius: 999px;
 		font-size: 11px;
 		font-weight: 600;
@@ -498,16 +437,16 @@ const { compact = false } = Astro.props;
 
 	/* AI 記憶 */
 	.sf-memory {
-		margin-top: 1rem;
-		padding: 0.75rem 0.875rem;
-		border-radius: 14px;
+		margin-top: var(--mini-6);
+		padding: var(--mini-5) var(--mini-6);
+		border-radius: 1rem;
 		border: 1.5px dashed rgb(217 53 141 / 0.35);
 	}
 	.sf-memory-head {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.375rem 0.5rem;
+		gap: var(--mini-3) var(--mini-4);
 		font-size: 13px;
 	}
 	.sf-memory-ico {
@@ -517,57 +456,11 @@ const { compact = false } = Astro.props;
 	.sf-memory-list {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.375rem;
-		margin-top: 0.625rem;
-	}
-	.sf-memory-item {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-		padding: 3px 10px 3px 4px;
-		border-radius: 999px;
-		background: #fff;
-		box-shadow: inset 0 0 0 1px rgb(34 29 33 / 0.1);
-		font-size: 12px;
-	}
-	.sf-plus {
-		padding: 0 6px;
-		border-radius: 999px;
-		background: rgb(34 29 33 / 0.08);
-		color: rgb(34 29 33 / 0.65);
-		font-size: 11px;
-		font-weight: 700;
+		gap: var(--mini-3);
+		margin-top: var(--mini-5);
 	}
 
-	/* 底部一句 */
-	.sf-note {
-		margin-top: 0.875rem;
-		padding: 0.5rem 0.875rem;
-		border-radius: 12px;
-		font-size: 12px;
-		font-weight: 600;
-	}
-	.sf-note--before {
-		background: #fdf4d6;
-		color: #8a5d00;
-	}
-	.sf-note--after {
-		background: var(--color-pink-50);
-		color: var(--color-brand);
-	}
 
-	/* 動態：data-at 的元素先藏起來，加上 is-on 才出現（只有 JS 啟動時才會加 sf--anim） */
-	.sf--anim [data-at] {
-		opacity: 0;
-		transform: translateY(6px);
-		transition:
-			opacity 0.3s ease,
-			transform 0.3s ease;
-	}
-	.sf--anim [data-at].is-on {
-		opacity: 1;
-		transform: none;
-	}
 
 	/* 窄版：三站直排，箭頭列只留一支往下，加上退回／記回的說明 */
 	@container (max-width: 639px) {
@@ -587,13 +480,10 @@ const { compact = false } = Astro.props;
 
 	/* 寬版：三站橫排，標題列左右排 */
 	@container (min-width: 640px) {
-		.sf-row {
-			padding: 1.25rem 1.375rem;
-		}
 		.sf-head {
 			grid-template-columns: auto minmax(0, 1fr);
 			align-items: center;
-			gap: 1.25rem;
+			gap: var(--mini-7);
 		}
 		.sf-cols {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -607,7 +497,7 @@ const { compact = false } = Astro.props;
 	document.querySelectorAll<HTMLElement>("[data-sf]").forEach((root) => {
 		if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 		const els = Array.from(root.querySelectorAll<HTMLElement>("[data-at]"));
-		root.classList.add("sf--anim");
+		root.classList.add("so--anim");
 
 		const io = new IntersectionObserver(
 			(entries) => {

@@ -100,9 +100,9 @@ const pos = (k: keyof typeof layout) => {
 </div>
 
 {editable && (
-	<div class="mt-6 rounded-2xl border border-ink/10 bg-white p-4 text-sm">
+	<div class="mt-5 rounded-2xl border border-ink/10 bg-white p-4 text-sm">
 		<p class="font-medium">拖曳卡片調整位置；拖曳線兩端的圓點調整線接在哪（白點＝起點、粉點＝箭頭端，拖到哪張卡片的哪一邊就吸附上去）。調好後按「複製座標」貼給 Claude。</p>
-		<pre data-hf-output class="mt-3 max-h-48 overflow-auto rounded-xl bg-surface p-3 text-xs"></pre>
+		<pre data-hf-output class="mt-3 max-h-48 overflow-auto rounded-2xl bg-surface p-3 text-xs"></pre>
 		<div class="mt-3 flex gap-2">
 			<button type="button" data-hf-copy class="rounded-full bg-ink px-4 py-1.5 text-white">複製座標</button>
 			<button type="button" data-hf-replay class="rounded-full border border-ink/20 px-4 py-1.5">▶ 重播動態</button>

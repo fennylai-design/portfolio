@@ -76,10 +76,10 @@ const docs = ["平面配置圖 v3", "報價單", "合約"];
 	.ip-stages {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 4px;
+		gap: var(--mini-2);
 	}
 	.ip-stages > li {
-		padding: 0.3rem 0;
+		padding: var(--mini-2) 0;
 		border-radius: 8px;
 		background: rgb(34 29 33 / 0.05);
 		color: rgb(34 29 33 / 0.45);
@@ -96,18 +96,18 @@ const docs = ["平面配置圖 v3", "報價單", "合約"];
 		color: #fff;
 	}
 	.ip-week {
-		padding: 0.6rem 0.75rem;
-		border-radius: 12px;
+		padding: var(--mini-4) var(--mini-5);
+		border-radius: 1rem;
 		background: #faf7f3;
 	}
 	.ip-logs {
 		display: grid;
-		gap: 0.45rem;
+		gap: var(--mini-4);
 	}
 	.ip-logs > li {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 	}
 	.ip-photo {
 		display: inline-flex;

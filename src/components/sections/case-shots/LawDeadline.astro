@@ -53,7 +53,7 @@ const cells: { d: number; ev?: { who: Who; t: string; deadline?: boolean }[] }[]
 			<span class="so-arrow so-arrow--h" set:html={ARROW_H} />
 			<span class="so-arrow so-arrow--v" set:html={ARROW_V} />
 
-			<div class="grid gap-2.5" data-at="500">
+			<div class="grid gap-3" data-at="500">
 				<div class="ix-auto"><span class="inline-flex" set:html={svg("bell", 16)} />3 天後到期，通知承辦律師與助理</div>
 				<div class="ix-card">
 					<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />期限提醒</p>
@@ -82,7 +82,7 @@ const cells: { d: number; ev?: { who: Who; t: string; deadline?: boolean }[] }[]
 	.ld-legend {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.3rem;
+		gap: var(--mini-2);
 		font-size: 11px;
 		color: rgb(34 29 33 / 0.6);
 	}
@@ -94,10 +94,10 @@ const cells: { d: number; ev?: { who: Who; t: string; deadline?: boolean }[] }[]
 	.ld-cal {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 3px;
+		gap: var(--mini-2);
 	}
 	.ld-wd {
-		padding-bottom: 0.15rem;
+		padding-bottom: var(--mini-1);
 		font-size: 11px;
 		font-weight: 600;
 		text-align: center;
@@ -106,9 +106,9 @@ const cells: { d: number; ev?: { who: Who; t: string; deadline?: boolean }[] }[]
 	.ld-cell {
 		display: grid;
 		align-content: start;
-		gap: 2px;
+		gap: var(--mini-1);
 		min-height: 3.6rem;
-		padding: 0.25rem;
+		padding: var(--mini-2);
 		border-radius: 8px;
 		background: #faf7f3;
 	}
@@ -118,7 +118,7 @@ const cells: { d: number; ev?: { who: Who; t: string; deadline?: boolean }[] }[]
 	}
 	.ld-ev {
 		overflow: hidden;
-		padding: 1px 4px;
+		padding: var(--mini-1) var(--mini-2);
 		border-radius: 5px;
 		font-size: 10px;
 		font-weight: 600;
