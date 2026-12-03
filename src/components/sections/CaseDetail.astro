@@ -276,7 +276,7 @@ const rich = (t: string) =>
 	.cd-body {
 		font-size: 1.125rem;
 		line-height: 1.9;
-		color: rgb(34 29 33 / 0.85);
+		color: color-mix(in srgb, var(--color-ink) 85%, transparent);
 	}
 	@media (min-width: 640px) {
 		.cd-body {
@@ -298,10 +298,10 @@ const rich = (t: string) =>
 		gap: 0.5rem;
 		padding: 0.5rem 1rem;
 		border-radius: var(--radius-pill);
-		background: #fff;
+		background: var(--color-white);
 		box-shadow:
-			0 0 0 1px rgb(34 29 33 / 0.05),
-			0 6px 18px -6px rgb(34 29 33 / 0.15);
+			0 0 0 1px color-mix(in srgb, var(--color-ink) 5%, transparent),
+			0 6px 18px -6px color-mix(in srgb, var(--color-ink) 15%, transparent);
 		font-size: 1.125rem;
 		font-weight: 700;
 	}
@@ -317,7 +317,7 @@ const rich = (t: string) =>
 		border: 1px solid rgb(0 0 0 / 0.1);
 		border-radius: var(--radius-frame);
 		overflow: hidden;
-		background: #fff;
+		background: var(--color-white);
 	}
 	.cd-steps th,
 	.cd-steps td {
@@ -333,7 +333,7 @@ const rich = (t: string) =>
 		width: 5.5rem;
 		font-size: 0.85rem;
 		font-weight: 700;
-		color: var(--color-brand, #d9358d);
+		color: var(--color-brand);
 		white-space: nowrap;
 		background: rgb(0 0 0 / 0.025);
 		border-right: 1px solid rgb(0 0 0 / 0.08);
@@ -362,18 +362,18 @@ const rich = (t: string) =>
 		height: 1.5rem;
 		border-radius: var(--radius-pill);
 		background: var(--color-ink);
-		color: #fff;
+		color: var(--color-white);
 		font-size: 0.8125rem;
 		font-weight: 700;
 	}
 	/* 圖放白色圓角框 */
 	.cd-frame {
 		border-radius: var(--radius-glass);
-		background: #fff;
+		background: var(--color-white);
 		padding: var(--space-xs);
 		box-shadow:
-			0 0 0 1px rgb(34 29 33 / 0.06),
-			0 18px 40px -20px rgb(34 29 33 / 0.2);
+			0 0 0 1px color-mix(in srgb, var(--color-ink) 6%, transparent),
+			0 18px 40px -20px color-mix(in srgb, var(--color-ink) 20%, transparent);
 	}
 	@media (min-width: 640px) {
 		.cd-frame {

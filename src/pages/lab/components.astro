@@ -79,6 +79,7 @@ const radii = [
 	["card", "0", "平面資訊卡"],
 	["btn", "999px", "按鈕（膠囊）"],
 	["mark", "3px", "螢光筆標記"],
+	["frame", "1rem", "內容框：照片、縮圖、引言、表格"],
 	["glass", "1.5rem", "玻璃卡"],
 	["nav", "2rem", "懸浮導覽列"],
 	["pill", "999px", "標籤、反白大按鈕"],
@@ -201,8 +202,8 @@ const siteOnly = [
 
 	<!-- 4. 圓角 -->
 	<Section id="圓角" tone="base">
-		<SectionHeader title="4. 圓角與陰影" subtitle="資訊卡直角；按鈕、標籤膠囊；玻璃卡、導覽列、膠囊用大圓角。陰影只出現在玻璃卡、導覽列、反白大按鈕。" />
-		<div class="mt-header grid grid-cols-2 gap-grid sm:grid-cols-3 lg:grid-cols-6">
+		<SectionHeader title="4. 圓角與陰影" subtitle="資訊卡直角；按鈕、標籤膠囊；玻璃卡、導覽列、膠囊用大圓角。陰影只出現在玻璃卡、導覽列、反白大按鈕（作品集的案例卡與跳窗另見規範 5.2）。" />
+		<div class="mt-header grid grid-cols-2 gap-grid sm:grid-cols-4">
 			{radii.map(([n, v, use]) => (
 				<div>
 					<div class="h-20 border border-brand bg-hl-pink" style={`border-radius:${v === "0" ? "0" : v}`}></div>

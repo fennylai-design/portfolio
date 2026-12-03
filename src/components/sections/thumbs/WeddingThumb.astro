@@ -28,7 +28,7 @@ const tasks = [
 ];
 ---
 
-<div class="wt rounded-2xl">
+<div class="wt rounded-(--mini-radius-sm)">
 	{strip && (
 		<p class="wt-strip">
 			<span class="wt-tag">以前</span><span class="text-ink/60">每組新人的進度，要在好幾份 Excel 來回核對</span>
@@ -40,7 +40,7 @@ const tasks = [
 		<nav class="wt-nav hf-card hf-card--dark self-start p-3" aria-hidden="true">
 			<ul class="space-y-1">
 				{menu.map((m) => (
-					<li class={`rounded-2xl px-3 py-2 text-[13px] font-medium ${m === active ? "bg-white/10 text-[#f27bb8]" : "text-white/70"}`}>{m}</li>
+					<li class={`rounded-(--mini-radius-sm) px-3 py-2 text-[13px] font-medium ${m === active ? "bg-white/10 text-[#f27bb8]" : "text-white/70"}`}>{m}</li>
 				))}
 			</ul>
 		</nav>
@@ -65,9 +65,9 @@ const tasks = [
 								<div class="wt-bar mt-1.5"><span style={`width:${c.pct}%`}></span></div>
 							</div>
 							{c.due > 0 ? (
-								<p class="mt-3 rounded-2xl bg-[#fdf4d6] px-3 py-1.5 text-[12px] text-ink/80"><span class="font-semibold text-[#9a6a00]">提醒</span>　有 {c.due} 件新人任務即將到期</p>
+								<p class="mt-3 rounded-(--mini-radius-sm) bg-[#fdf4d6] px-3 py-1.5 text-[12px] text-ink/80"><span class="font-semibold text-[#9a6a00]">提醒</span>　有 {c.due} 件新人任務即將到期</p>
 							) : (
-								<p class="mt-3 rounded-2xl bg-surface px-3 py-1.5 text-[12px] text-muted">沒有即將到期的任務</p>
+								<p class="mt-3 rounded-(--mini-radius-sm) bg-surface px-3 py-1.5 text-[12px] text-muted">沒有即將到期的任務</p>
 							)}
 						</article>
 					))}
@@ -112,7 +112,7 @@ const tasks = [
 	}
 	/* 縮圖裡卡片比首屏小，圓角跟著縮 */
 	.wt .hf-card {
-		border-radius: 1.25rem;
+		border-radius: var(--mini-radius-lg);
 	}
 
 	.wt-strip {
@@ -181,7 +181,7 @@ const tasks = [
 	/* 任務表格 */
 	.wt-table {
 		border: 1px solid rgb(34 29 33 / 0.07);
-		border-radius: 1rem;
+		border-radius: var(--mini-radius-sm);
 		overflow: hidden;
 		font-size: 13px;
 	}
@@ -225,7 +225,7 @@ const tasks = [
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@container (min-width: 760px) {
+	@container (min-width: 740px) { /* 12/03 從 760 改 740：跳窗白框內距改 1.5rem 後圖寬剩 752px，760 會把選單、新人卡、備註欄藏掉 */
 		.wt {
 			padding: var(--space-md);
 		}

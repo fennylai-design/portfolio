@@ -11,7 +11,7 @@ if (import.meta.env.PROD) return Astro.redirect(import.meta.env.BASE_URL);
 
 <Layout title="首屏光暈調整">
 	<Hero editable />
-	<aside id="glow-panel" class="fixed bottom-4 right-4 z-50 max-h-[80vh] w-80 overflow-auto rounded-2xl border border-ink/10 bg-white/95 p-4 text-sm shadow-xl backdrop-blur">
+	<aside id="glow-panel" class="fixed bottom-4 right-4 z-50 max-h-[80vh] w-80 overflow-auto rounded-frame border border-ink/10 bg-white/95 p-4 text-sm shadow-xl backdrop-blur">
 		<div class="flex items-center justify-between">
 			<strong>首屏光暈</strong>
 			<button id="glow-add" class="rounded-full border border-ink/15 px-3 py-1">＋ 新增</button>

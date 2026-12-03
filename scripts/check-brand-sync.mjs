@@ -5,7 +5,7 @@
 //   1. src/styles/global.css 的 @theme（--color-*、--radius-*、--spacing-*）和 :root（--space-*、--mini-*）
 //      → 每個名稱和值都要出現在 200_Reference/brand/brand-design-guide.md 的表格裡（色碼不分大小寫）
 //   2. src/components/ui/*.astro 的每個元件 → 要寫在 200_Reference/brand/web-components.md
-//   3. 同上 → 要被展示頁 src/pages/lab/components.astro import
+//   3. 同上 → 要被展示頁 src/pages/lab/components.astro import；每個 --radius-* 也要出現在展示頁的圓角那排
 //
 // 用法：
 //   node scripts/check-brand-sync.mjs           平常用：只列警告，不擋建置（npm run build 會先跑這個）
@@ -131,6 +131,14 @@ function checkComponents() {
 		for (const n of names) {
 			if (!new RegExp(`components/ui/${escape(n)}\\.astro`).test(lab)) {
 				problems.push(`\`${n}\` 元件沒放進展示頁 src/pages/lab/components.astro`);
+			}
+		}
+		// 每種圓角都要在展示頁「圓角」那排出現（radii 陣列寫 ["frame", "1rem", …]）
+		const radii = vars(block(read(cssPath), "@theme"), ["--radius-"]);
+		for (const { name, value } of radii) {
+			const short = shortName(name);
+			if (!new RegExp(`["']${escape(short)}["']`).test(lab)) {
+				problems.push(`圓角 \`${name}\`（${value}）沒放進展示頁的圓角那排`);
 			}
 		}
 	} else {

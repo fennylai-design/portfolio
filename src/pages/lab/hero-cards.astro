@@ -157,7 +157,7 @@ const svg = (name: keyof typeof icons, size = 18) =>
 						</div>
 
 						<!-- AI 週報示意 -->
-						<div class="mt-4 flex gap-3 rounded-2xl bg-pink-50 p-4">
+						<div class="mt-4 flex gap-3 rounded-(--mini-radius-sm) bg-pink-50 p-4">
 							<span class="hf-agents hf-agents--sm" aria-label="Claude 與 Codex">
 								<span class="hf-agent"><img src={claude} alt="" /></span>
 								<span class="hf-agent"><img src={codex} alt="" /></span>
@@ -189,14 +189,14 @@ const svg = (name: keyof typeof icons, size = 18) =>
 								<li>驗收</li>
 							</ol>
 							<ul class="mt-5 space-y-2">
-								<li class="flex items-center gap-3 rounded-2xl bg-white/55 px-3 py-2.5">
+								<li class="flex items-center gap-3 rounded-(--mini-radius-sm) bg-white/55 px-3 py-2.5">
 									<span class="hf-icon !h-8 !w-8 !bg-white/80" set:html={svg("camera", 15)} />
 									<div class="min-w-0 flex-1 leading-tight">
 										<p class="text-sm font-medium">木作完成，已上傳照片</p>
 										<p class="text-xs text-muted">11/28</p>
 									</div>
 								</li>
-								<li class="flex items-center gap-3 rounded-2xl bg-white/55 px-3 py-2.5">
+								<li class="flex items-center gap-3 rounded-(--mini-radius-sm) bg-white/55 px-3 py-2.5">
 									<span class="hf-icon !h-8 !w-8 !bg-white/80" set:html={svg("check", 15)} />
 									<div class="min-w-0 flex-1 leading-tight">
 										<p class="text-sm font-medium">水電完工，請確認</p>

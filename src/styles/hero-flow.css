@@ -34,7 +34,7 @@
 	position: relative;
 	background: #fff;
 	border: 1px solid rgb(34 29 33 / 0.07);
-	border-radius: 1.25rem;
+	border-radius: var(--mini-radius-lg);
 	box-shadow:
 		0 1px 2px rgb(34 29 33 / 0.04),
 		0 8px 24px -6px rgb(34 29 33 / 0.1),
@@ -80,7 +80,7 @@
 	width: 36px;
 	height: 36px;
 	flex: none;
-	border-radius: 1rem;
+	border-radius: var(--mini-radius-sm);
 	background: var(--color-surface);
 	color: var(--color-brand);
 }
@@ -127,7 +127,7 @@
 /* 內嵌表格：米白／白條紋交錯 */
 .hf-rows {
 	border: 1px solid rgb(34 29 33 / 0.07);
-	border-radius: 1rem;
+	border-radius: var(--mini-radius-sm);
 	overflow: hidden;
 }
 .hf-rows > * {
@@ -260,7 +260,7 @@
 	justify-content: center;
 	width: 36px;
 	height: 36px;
-	border-radius: 1rem;
+	border-radius: var(--mini-radius-sm);
 	background: #fff;
 	box-shadow:
 		0 0 0 1px rgb(34 29 33 / 0.08),

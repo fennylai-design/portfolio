@@ -151,6 +151,10 @@
 	--mini-5: 0.75rem; /* 12px */
 	--mini-6: 1rem; /* 16px */
 	--mini-7: 1.25rem; /* 20px */
+
+	/* 迷你介面的圓角（12/03）：跟網頁的 --radius-frame 分開，網頁內容框改圓角時案例圖不會跟著變 */
+	--mini-radius-sm: 1rem; /* 16px 小卡 */
+	--mini-radius-lg: 1.25rem; /* 20px 大卡 */
 }
 
 /* ============================================================
@@ -247,7 +251,7 @@ body {
 	font-size: 1.3125rem; /* ~21px */
 	line-height: 1.6;
 	border-left: 3px solid var(--color-brand);
-	padding-left: 1.25rem;
+	padding-left: var(--space-md);
 }
 
 /* Highlight 螢光筆標記：句中關鍵詞 */

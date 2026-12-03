@@ -22,7 +22,7 @@ import { asset } from "../../lib/asset";
 						: <span class="pc-num absolute left-6 top-3 leading-none text-ink/40" aria-label={`Step ${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>}
 				</div>
 				<div class="flex flex-1 flex-col p-card-sm">
-					<h3 class="pc-part text-xl font-bold leading-snug" style="--j: 1">{s.name}</h3>
+					<h3 class="pc-part text-xl font-bold leading-snug lg:text-lg" style="--j: 1">{s.name.split("\n").map((part, k) => <>{k > 0 && <br class="hidden lg:block" />}{part}</>)}</h3>
 					<p class="pc-part mt-2 text-base text-ink/80" style="--j: 2">{s.text}</p>
 				</div>
 				{i < process.steps.length - 1 && (

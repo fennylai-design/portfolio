@@ -192,10 +192,10 @@ import { cases } from "../../content/interior";
 		gap: 0.5rem;
 		padding: 0.5rem 1rem;
 		border-radius: var(--radius-pill);
-		background: #fff;
+		background: var(--color-white);
 		box-shadow:
-			0 0 0 1px rgb(34 29 33 / 0.08),
-			0 6px 18px -6px rgb(34 29 33 / 0.15);
+			0 0 0 1px color-mix(in srgb, var(--color-ink) 8%, transparent),
+			0 6px 18px -6px color-mix(in srgb, var(--color-ink) 15%, transparent);
 		font-size: 0.9375rem;
 		font-weight: 700;
 	}
@@ -212,14 +212,14 @@ import { cases } from "../../content/interior";
 		padding: 0.25rem 0.75rem;
 		font-size: 0.8125rem;
 		font-weight: 600;
-		color: rgb(34 29 33 / 0.8);
+		color: color-mix(in srgb, var(--color-ink) 80%, transparent);
 	}
 	/* 內頁：滿版，白底＋左上淡紫、右下淡粉光暈（光暈在 dialog 本身，捲動時不跟著跑） */
 	.case-page {
 		background:
 			radial-gradient(55% 45% at 0% 0%, rgb(226 214 246 / 0.7), transparent 70%),
-			radial-gradient(55% 45% at 100% 100%, rgb(247 208 229 / 0.65), transparent 70%),
-			#fff;
+			radial-gradient(55% 45% at 100% 100%, color-mix(in srgb, var(--color-hl-pink) 65%, transparent), transparent 70%),
+			var(--color-white);
 	}
 	.case-close {
 		display: inline-flex;
@@ -228,10 +228,10 @@ import { cases } from "../../content/interior";
 		width: 44px;
 		height: 44px;
 		border-radius: var(--radius-pill);
-		background: #fff;
+		background: var(--color-white);
 		box-shadow:
-			0 0 0 1px rgb(34 29 33 / 0.06),
-			0 6px 18px -6px rgb(34 29 33 / 0.2);
+			0 0 0 1px color-mix(in srgb, var(--color-ink) 6%, transparent),
+			0 6px 18px -6px color-mix(in srgb, var(--color-ink) 20%, transparent);
 		font-size: 1.5rem;
 		line-height: 1;
 		color: var(--color-ink);
