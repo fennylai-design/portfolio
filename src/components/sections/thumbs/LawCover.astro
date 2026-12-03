@@ -3,6 +3,7 @@
 // 做法同 InteriorCover（寬版左右錯開、窄版上下錯開），全部假資料，角落標「示意」。
 // 調整樣式用 /portfolio/lab/case-thumbs/
 import "../../../styles/hero-flow.css";
+import "../../../styles/interior-shot.css";
 import { svg } from "../../hero-flow/icons";
 import { asset } from "../../../lib/asset";
 
@@ -24,220 +25,48 @@ const hours = [
 ];
 ---
 
-<div class="lc">
-	{glow && <span class="hf-glow hf-glow--sky lc-glow lc-glow--tl" aria-hidden="true"></span>}
-	{glow && <span class="hf-glow hf-glow--pink lc-glow lc-glow--br" aria-hidden="true"></span>}
-	<span class="lc-demo">示意</span>
-	<div class="lc-stack">
-		<article class="hf-card lc-card lc-card--1">
-			<p class="lc-kicker">案件追蹤</p>
-			<header class="lc-head"><img src={notion} alt="" width="15" height="15" />案件總覽</header>
-			<ul class="lc-rows">
+<div class="ic">
+	{glow && <span class="hf-glow hf-glow--sky ic-glow ic-glow--tl" aria-hidden="true"></span>}
+	{glow && <span class="hf-glow hf-glow--pink ic-glow ic-glow--br" aria-hidden="true"></span>}
+	<span class="ic-demo">示意</span>
+	<div class="ic-stack">
+		<article class="hf-card ic-card ic-card--1">
+			<p class="ic-kicker">案件追蹤</p>
+			<header class="ic-head"><img src={notion} alt="" width="15" height="15" />案件總覽</header>
+			<ul class="ic-rows">
 				{cases.map((c) => (
 					<li>
 						<b>{c.name}</b>
-						<span class="lc-muted">{c.level}</span>
-						<span class="lc-muted num">下一庭 {c.next}</span>
-						{c.flag && <span class="lc-pill lc-pill--warn">{c.flag}</span>}
+						<span class="ic-muted">{c.level}</span>
+						<span class="ic-muted num">下一庭 {c.next}</span>
+						{c.flag && <span class="ic-pill ic-pill--warn">{c.flag}</span>}
 					</li>
 				))}
 			</ul>
 		</article>
 
-		<article class="hf-card lc-card lc-card--2">
-			<p class="lc-kicker">庭期管理</p>
-			<header class="lc-head"><img src={notion} alt="" width="15" height="15" />全所庭期・12 月第 2 週</header>
-			<ol class="lc-stages">
+		<article class="hf-card ic-card ic-card--2">
+			<p class="ic-kicker">庭期管理</p>
+			<header class="ic-head"><img src={notion} alt="" width="15" height="15" />全所庭期・12 月第 2 週</header>
+			<ol class="ic-stages">
 				{days.map((d, i) => <li class={i === 1 ? "is-done" : i === 3 ? "is-now" : ""}>{d}</li>)}
 			</ol>
-			<p class="lc-week">12/10（四）工程款二審・李律師</p>
-			<p class="lc-line"><span class="inline-flex text-brand" set:html={svg("bell", 13)} />3 天後：上訴期間末日<span class="lc-pill lc-pill--now">提醒</span></p>
+			<p class="ic-week">12/10（四）工程款二審・李律師</p>
+			<p class="ic-line"><span class="inline-flex text-brand" set:html={svg("bell", 13)} />3 天後：上訴期間末日<span class="ic-pill ic-pill--now">提醒</span></p>
 		</article>
 
-		<article class="hf-card lc-card lc-card--3">
-			<p class="lc-kicker">工時紀錄</p>
-			<header class="lc-head"><img src={notion} alt="" width="15" height="15" />顧問時數</header>
-			<ul class="lc-rows">
+		<article class="hf-card ic-card ic-card--3">
+			<p class="ic-kicker">工時紀錄</p>
+			<header class="ic-head"><img src={notion} alt="" width="15" height="15" />顧問時數</header>
+			<ul class="ic-rows">
 				{hours.map((h) => (
 					<li>
 						<b>{h.name}</b>
-						<span class="lc-bar"><span style={`width:${(h.used / h.total) * 100}%`}></span></span>
-						{h.warn ? <span class="lc-pill lc-pill--warn">剩 {h.total - h.used} 小時</span> : <span class="lc-muted num">剩 {h.total - h.used} 小時</span>}
+						<span class="ic-bar"><span style={`width:${(h.used / h.total) * 100}%`}></span></span>
+						{h.warn ? <span class="ic-pill ic-pill--warn">剩 {h.total - h.used} 小時</span> : <span class="ic-muted num">剩 {h.total - h.used} 小時</span>}
 					</li>
 				))}
 			</ul>
 		</article>
 	</div>
 </div>
-
-<style>
-	.lc {
-		container-type: inline-size;
-		position: relative;
-		isolation: isolate;
-		overflow: hidden;
-		padding: 1.75rem 1.25rem 1.5rem;
-		background: #fff;
-		color: var(--color-ink);
-	}
-	.lc-glow {
-		z-index: -1;
-		width: 60%;
-		height: 90%;
-		opacity: 0.6;
-	}
-	.lc-glow--tl {
-		top: -30%;
-		left: -15%;
-		opacity: 0.51;
-	}
-	.lc-glow--br {
-		right: -15%;
-		bottom: -30%;
-	}
-	.lc-demo {
-		position: absolute;
-		top: 0.75rem;
-		left: 0.75rem;
-		z-index: 5;
-		padding: 0.1rem 0.55rem;
-		border-radius: 999px;
-		background: var(--color-ink);
-		color: #fff;
-		font-size: 11px;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-	}
-
-	/* 窄版：上下錯開疊放 */
-	.lc-stack {
-		display: grid;
-	}
-	.lc-card {
-		position: relative;
-		padding: 0.875rem 1rem 1rem;
-		border-radius: 16px;
-		font-size: 12px;
-		box-shadow: 0 2px 6px rgb(34 29 33 / 0.06), 0 14px 30px -12px rgb(34 29 33 / 0.22);
-	}
-	.lc-card + .lc-card {
-		margin-top: -0.5rem;
-	}
-	.lc-card--1 { z-index: 1; transform: rotate(-1.5deg); width: 92%; }
-	.lc-card--2 { z-index: 2; transform: rotate(1deg); width: 92%; justify-self: end; }
-	.lc-card--3 { z-index: 3; transform: rotate(-0.5deg); width: 92%; }
-
-	.lc-kicker {
-		font-size: 11px;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: var(--color-brand);
-	}
-	.lc-head {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		margin-top: 0.2rem;
-		font-size: 13px;
-		font-weight: 700;
-	}
-	.lc-rows {
-		display: grid;
-		gap: 0.4rem;
-		margin-top: 0.6rem;
-	}
-	.lc-rows > li {
-		display: flex;
-		align-items: center;
-		gap: 0.45rem;
-		white-space: nowrap;
-	}
-	.lc-muted {
-		color: rgb(34 29 33 / 0.5);
-	}
-	.lc-bar {
-		position: relative;
-		flex: 1;
-		min-width: 2.5rem;
-		height: 5px;
-		border-radius: 999px;
-		background: rgb(34 29 33 / 0.08);
-		overflow: hidden;
-	}
-	.lc-bar > span {
-		position: absolute;
-		inset: 0 auto 0 0;
-		border-radius: 999px;
-		background: var(--color-brand);
-		opacity: 0.75;
-	}
-	.lc-pill {
-		display: inline-flex;
-		padding: 0 7px;
-		border-radius: 999px;
-		font-size: 11px;
-		font-weight: 600;
-		white-space: nowrap;
-	}
-	.lc-pill--ok { background: var(--color-pink-50); color: var(--color-brand); }
-	.lc-pill--now { background: var(--color-brand); color: #fff; }
-	.lc-pill--warn { background: #fff4e0; color: #b06a00; }
-	.lc-crew {
-		display: inline-flex;
-		gap: 0.25rem;
-		margin-left: auto;
-	}
-	.lc-stages {
-		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 3px;
-		margin-top: 0.6rem;
-	}
-	.lc-stages > li {
-		padding: 0.2rem 0;
-		border-radius: 6px;
-		background: rgb(34 29 33 / 0.05);
-		color: rgb(34 29 33 / 0.45);
-		font-size: 11px;
-		font-weight: 600;
-		text-align: center;
-	}
-	.lc-stages > li.is-done { background: var(--color-pink-50); color: var(--color-brand); }
-	.lc-stages > li.is-now { background: var(--color-brand); color: #fff; }
-	.lc-week {
-		margin-top: 0.55rem;
-		padding: 0.4rem 0.6rem;
-		border-radius: 10px;
-		background: #faf7f3;
-		line-height: 1.5;
-	}
-	.lc-line {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		margin-top: 0.5rem;
-	}
-
-	/* 寬版：三張左右錯開疊放 */
-	@container (min-width: 640px) {
-		.lc {
-			padding: 2.5rem 2rem 2.25rem;
-		}
-		.lc-stack {
-			position: relative;
-			height: 13rem;
-		}
-		.lc-card {
-			position: absolute;
-			width: 35.5%;
-			margin: 0 !important;
-		}
-		/* 中間（庭期管理）在最前面，兩側往後疊 */
-		.lc-card--1 { left: 0; top: 1.5rem; z-index: 1; transform: rotate(-3.5deg); }
-		.lc-card--2 { left: 32.25%; top: 0.25rem; z-index: 3; transform: rotate(0deg); }
-		.lc-card--3 { right: 0; top: 1.75rem; z-index: 2; transform: rotate(3deg); }
-		/* 被中間那張蓋住的那一側多留空間，字不被遮 */
-		.lc-card--1 { padding-right: 2.25rem; }
-		.lc-card--3 { padding-left: 2.5rem; }
-	}
-</style>

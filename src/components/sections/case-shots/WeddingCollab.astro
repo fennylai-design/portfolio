@@ -40,11 +40,11 @@ const homework = [
 	<div class="wcl-layout">
 		<section class="wcl-panel wcl-panel--before">
 			<p class="wcl-label"><span class="wcl-tag">以前</span>文件散在雲端資料夾</p>
-			<article class="hf-card p-3.5">
+			<article class="hf-card p-4">
 				<header class="flex items-center gap-2 text-[13px] font-bold">
 					<span class="inline-flex text-muted" set:html={svg("folder", 16)} />雲端硬碟 › 王林婚禮
 				</header>
-				<ul class="mt-2.5">
+				<ul class="mt-3">
 					{files.map((f) => (
 						<li class="wcl-file">
 							<span class="inline-flex" set:html={fileIcon(f.color)} />
@@ -60,10 +60,10 @@ const homework = [
 		<section class="wcl-panel wcl-panel--after">
 			<p class="wcl-label"><span class="wcl-tag wcl-tag--after">現在</span>一個順手的管理與協作頁面</p>
 			<div class="wcl-pair">
-				<article class="hf-card p-3.5">
+				<article class="hf-card p-4">
 					<p class="wcl-lane wcl-lane--back">團隊內部</p>
 					<h3 class="mt-1 text-[14px] font-bold">籌備進度表</h3>
-					<div class="wcl-table mt-2.5">
+					<div class="wcl-table mt-3">
 						{rows.map((r) => (
 							<div class={`wcl-row ${r.share ? "is-share" : ""}`}>
 								<span class="font-medium">{r.task}</span>
@@ -82,13 +82,13 @@ const homework = [
 					<span class="wcl-sync-pill">同步</span>
 				</div>
 
-				<article class="hf-card p-3.5">
+				<article class="hf-card p-4">
 					<div class="flex items-center justify-between gap-2">
 						<p class="wcl-lane wcl-lane--front">新人看的</p>
 						<span class="hf-tag hf-tag--ai">已分享給新人</span>
 					</div>
 					<h3 class="mt-1 text-[14px] font-bold">王 × 林的功課</h3>
-					<ul class="mt-2.5 space-y-1.5">
+					<ul class="mt-3 space-y-1.5">
 						{homework.map((h) => (
 							<li class={`wcl-check ${h.done ? "is-done" : ""}`}>
 								<span class="flex-1">{h.task}</span>
@@ -121,22 +121,22 @@ const homework = [
 		color: var(--color-ink);
 	}
 	.wcl .hf-card {
-		border-radius: 16px;
+		border-radius: 1rem;
 	}
 	.wcl-layout {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--mini-5);
 	}
 	/* 11/27 拿掉以前／現在的底色框，跟圖②一致 */
 	.wcl-panel {
-		padding: 0.25rem;
+		padding: var(--mini-2);
 	}
 	.wcl-label {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.5rem;
-		margin-bottom: 0.875rem;
+		gap: var(--mini-4);
+		margin-bottom: var(--mini-6);
 		font-size: 13px;
 		font-weight: 600;
 	}
@@ -151,9 +151,9 @@ const homework = [
 	}
 	/* 黃底提示框：寬度跟上面卡片一樣 */
 	.wcl-note {
-		margin-top: 0.875rem;
-		padding: 0.625rem 0.875rem;
-		border-radius: 14px;
+		margin-top: var(--mini-6);
+		padding: var(--mini-5) var(--mini-6);
+		border-radius: 1rem;
 		background: #fdf4d6;
 		font-size: 12px;
 		font-weight: 600;
@@ -162,15 +162,15 @@ const homework = [
 
 	/* 新人頁的展開區塊（像 Notion 的切換區塊） */
 	.wcl-toggle {
-		border-radius: 10px;
+		border-radius: 1rem;
 		background: #faf7f3;
 		font-size: 12px;
 	}
 	.wcl-toggle-head {
 		display: flex;
 		align-items: center;
-		gap: 6px;
-		padding: 6px 10px;
+		gap: var(--mini-3);
+		padding: var(--mini-3) var(--mini-5);
 		font-weight: 600;
 	}
 	.wcl-caret {
@@ -183,13 +183,13 @@ const homework = [
 		transform: rotate(90deg);
 	}
 	.wcl-toggle-body {
-		padding: 0 10px 8px 26px;
+		padding: 0 var(--mini-5) var(--mini-4) var(--space-md);
 	}
 	.wcl-toggle-body > li {
 		display: flex;
 		align-items: center;
-		gap: 6px;
-		padding: 3px 0;
+		gap: var(--mini-3);
+		padding: var(--mini-2) 0;
 		color: rgb(34 29 33 / 0.8);
 	}
 
@@ -197,8 +197,8 @@ const homework = [
 	.wcl-file {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 6px 4px;
+		gap: var(--mini-4);
+		padding: var(--mini-3) var(--mini-2);
 		font-size: 12px;
 	}
 	.wcl-file + .wcl-file {
@@ -206,7 +206,7 @@ const homework = [
 	}
 	.wcl-lock {
 		flex: none;
-		padding: 1px 7px;
+		padding: var(--mini-1) var(--mini-4);
 		border-radius: 999px;
 		background: #fdf1e3;
 		color: #a8641d;
@@ -217,7 +217,7 @@ const homework = [
 	/* 現在：內部表 ⇄ 新人功課 */
 	.wcl-pair {
 		display: grid;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 		align-items: center;
 	}
 	.wcl-lane {
@@ -232,16 +232,16 @@ const homework = [
 	}
 	.wcl-table {
 		border: 1px solid rgb(34 29 33 / 0.07);
-		border-radius: 12px;
+		border-radius: 1rem;
 		overflow: hidden;
 		font-size: 12px;
 	}
 	.wcl-row {
 		display: grid;
 		grid-template-columns: 1fr auto 1rem;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 		align-items: center;
-		padding: 6px 10px;
+		padding: var(--mini-3) var(--mini-5);
 	}
 	.wcl-row + .wcl-row {
 		border-top: 1px solid rgb(34 29 33 / 0.05);
@@ -254,7 +254,7 @@ const homework = [
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 4px;
+		gap: var(--mini-2);
 	}
 	/* 窄版：直虛線，「同步」貼在線中間的右側 */
 	.wcl-sync .wcl-sync-pill {
@@ -267,7 +267,7 @@ const homework = [
 		display: none;
 	}
 	.wcl-sync-pill {
-		padding: 1px 9px;
+		padding: var(--mini-1) var(--mini-4);
 		border-radius: 999px;
 		background: #fff;
 		color: var(--color-brand);
@@ -278,7 +278,7 @@ const homework = [
 	.wcl-check {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 		font-size: 12px;
 	}
 	.wcl-check::before {

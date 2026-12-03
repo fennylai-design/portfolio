@@ -19,7 +19,7 @@ const cls = tone === "dark" ? "hf-card hf-card--dark" : tone === "glass" ? "hf-g
 		<span class="hf-eyebrow" style="font-size:10px">{eyebrow}</span>
 		{tag && <span class={`hf-tag hf-tag--${tag.tone}`} style="font-size:11px">{tag.text}</span>}
 	</header>
-	<div class="mt-2.5 flex items-center gap-2.5">
+	<div class="mt-3 flex items-center gap-3">
 		{agents ? <Agents size="sm" /> : icon && <span class="hf-icon !h-8 !w-8" set:html={svg(icon, 16)} />}
 		<h3 class="text-[16px] font-bold leading-snug">{title}</h3>
 	</div>

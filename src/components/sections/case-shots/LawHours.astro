@@ -45,7 +45,7 @@ const max = 50;
 					))}
 				</ul>
 			</div>
-			<div class="grid gap-2.5" data-at="800">
+			<div class="grid gap-3" data-at="800">
 				<div class="ix-auto"><span class="inline-flex" set:html={svg("bell", 16)} />某科技公司時數剩 2.5 小時，提醒聯絡續約</div>
 				<div class="ix-card">
 					<p class="ix-head"><img src={notionIcon} alt="" width="16" height="16" />本月工時（依律師）</p>
@@ -65,16 +65,16 @@ const max = 50;
 <style>
 	.lh-list {
 		display: grid;
-		gap: 0.75rem;
+		gap: var(--mini-5);
 	}
 	.lh-month {
 		display: grid;
-		gap: 0.45rem;
+		gap: var(--mini-4);
 	}
 	.lh-month > li {
 		display: grid;
 		grid-template-columns: 3.4rem minmax(0, 1fr) auto;
 		align-items: center;
-		gap: 0.5rem;
+		gap: var(--mini-4);
 	}
 </style>
